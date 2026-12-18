@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Asma ul Husna – Die 99 Namen Allahs</title>
-  <meta name="description" content="Lern-App für die 99 Namen von اللّٰهُ سُبْحَانَهُ وَتَعَالَىٰ mit arabischer Schrift, Umschrift, Bedeutung und verschiedenen Lerntechniken.">
+  <meta name="description" content="Lern-App für die 99 Namen von اللّٰهُ سُبْحَانَهُ وَتَعَالَىٰ mit arabischer Schrift, Umschrift, tieferer Bedeutung, Dua-Guide und Lerntechniken.">
   <meta name="theme-color" content="#065f46">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -13,12 +13,30 @@
   <link rel="icon" type="image/png" href="./icon-192.png">
   <link rel="apple-touch-icon" href="./icon-192.png">
   <style>
-    :root { --primary:#065f46; --primary-light:#047857; --primary-dark:#022c22; --accent:#d97706; --accent-light:#fef3c7; --bg:#f8fafc; --card-bg:#fff; --text:#0f172a; --text-muted:#64748b; --border:#e2e8f0; --success:#16a34a; --success-bg:#dcfce7; --danger:#dc2626; --danger-bg:#fee2e2; --radius:16px; --shadow:0 4px 12px rgba(0,0,0,0.06); }
+    :root {
+      --primary:#065f46;
+      --primary-light:#047857;
+      --primary-dark:#022c22;
+      --accent:#d97706;
+      --accent-light:#fef3c7;
+      --bg:#f8fafc;
+      --card-bg:#fff;
+      --text:#0f172a;
+      --text-muted:#64748b;
+      --border:#e2e8f0;
+      --success:#16a34a;
+      --success-bg:#dcfce7;
+      --reveal-bg:#eefaf2;
+      --reveal-border:#86efac;
+      --danger:#dc2626;
+      --danger-bg:#fee2e2;
+      --radius:16px;
+      --shadow:0 4px 12px rgba(0,0,0,0.06);
+    }
     * { box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; }
-    body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; background:var(--bg); color:var(--text); line-height:1.5; padding-bottom:40px; }
+    body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; background:var(--bg); color:var(--text); line-height:1.5; padding-bottom:44px; }
     .arabic { font-family:"Amiri","Traditional Arabic","Scheherazade New","Geeza Pro",serif; direction:rtl; font-weight:700; }
 
-    /* Schmale Kopfzeile nur mit Namen */
     header { background:linear-gradient(135deg,var(--primary-dark),var(--primary)); color:#fff; padding:8px 14px; position:sticky; top:0; z-index:100; box-shadow:0 2px 8px rgba(0,0,0,0.12); }
     .header-inner { max-width:960px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:10px; min-height:32px; }
     .brand { display:flex; align-items:center; gap:8px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
@@ -34,10 +52,12 @@
     .progress-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; font-size:0.92rem; font-weight:600; }
     .progress-track { width:100%; height:10px; background:#e2e8f0; border-radius:999px; overflow:hidden; }
     .progress-fill { height:100%; background:linear-gradient(90deg,var(--primary),#10b981); border-radius:999px; transition:width 0.4s ease; width:0%; }
+
     .tabs { display:flex; gap:8px; overflow-x:auto; padding-bottom:6px; margin-bottom:16px; scrollbar-width:none; }
     .tabs::-webkit-scrollbar { display:none; }
     .tab-btn { white-space:nowrap; padding:9px 14px; border-radius:999px; border:1px solid var(--border); background:var(--card-bg); color:var(--text-muted); font-weight:600; font-size:0.88rem; cursor:pointer; }
     .tab-btn.active { background:var(--primary); color:#fff; border-color:var(--primary); }
+
     .card { background:var(--card-bg); border-radius:var(--radius); padding:20px; box-shadow:var(--shadow); border:1px solid var(--border); margin-bottom:20px; }
     .flashcard-scene { perspective:1000px; width:100%; max-width:520px; height:300px; margin:0 auto 20px; cursor:pointer; }
     .flashcard { width:100%; height:100%; position:relative; transform-style:preserve-3d; transition:transform 0.55s cubic-bezier(0.4,0.2,0.2,1); }
@@ -48,17 +68,21 @@
     .flashcard-arabic { font-size:3.2rem; color:var(--primary-dark); margin-bottom:8px; }
     .flashcard-num { position:absolute; top:14px; left:16px; font-size:0.85rem; font-weight:700; color:var(--text-muted); background:#e2e8f0; padding:2px 10px; border-radius:999px; }
     .flashcard-controls { display:flex; justify-content:center; flex-wrap:wrap; gap:10px; margin-top:12px; }
+
     .quiz-options { display:grid; grid-template-columns:1fr; gap:10px; margin-top:16px; }
     @media (min-width:600px) { .quiz-options { grid-template-columns:1fr 1fr; } }
-    .quiz-option { padding:14px 16px; border-radius:12px; border:2px solid var(--border); background:#fff; font-size:1rem; font-weight:500; cursor:pointer; text-align:center; }
+    .quiz-option { padding:14px 16px; border-radius:12px; border:2px solid var(--border); background:#fff; font-size:1rem; font-weight:500; cursor:pointer; text-align:center; transition:background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease; }
     .quiz-option.correct { background:var(--success-bg); border-color:var(--success); color:#14532d; font-weight:700; }
+    .quiz-option.reveal-correct { background:var(--reveal-bg); border-color:var(--reveal-border); color:#14532d; box-shadow:0 0 0 3px rgba(134,239,172,0.35); }
     .quiz-option.wrong { background:var(--danger-bg); border-color:var(--danger); color:#7f1d1d; }
+
     .match-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:16px; }
     .match-col { display:flex; flex-direction:column; gap:10px; }
     .match-item { padding:12px; border-radius:12px; border:2px solid var(--border); background:#fff; cursor:pointer; text-align:center; font-weight:600; min-height:60px; display:flex; flex-direction:column; align-items:center; justify-content:center; }
     .match-item.selected { border-color:var(--accent); background:var(--accent-light); }
     .match-item.matched { border-color:var(--success); background:var(--success-bg); opacity:0.65; pointer-events:none; }
-    .search-bar { width:100%; padding:12px 16px; border-radius:12px; border:1px solid var(--border); font-size:1rem; margin-bottom:16px; }
+
+    .search-bar { width:100%; padding:12px 16px; border-radius:12px; border:1px solid var(--border); font-size:1rem; margin-bottom:14px; }
     .names-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:14px; }
     .name-tile { background:#fff; border:1px solid var(--border); border-radius:14px; padding:16px; text-align:center; position:relative; }
     .name-tile.learned { border-color:var(--success); background:#f0fdf4; }
@@ -67,6 +91,28 @@
     .tile-arabic { font-size:2rem; color:var(--primary-dark); margin:12px 0 4px; }
     .tile-translit { font-weight:700; color:var(--primary); font-size:1rem; }
     .tile-meaning { font-size:0.9rem; color:var(--text-muted); margin-top:4px; }
+    .tile-sub { font-size:0.76rem; color:var(--primary-light); background:#ecfdf5; border-radius:999px; display:inline-block; padding:2px 9px; margin-top:8px; font-weight:600; }
+
+    .deep-controls { display:flex; flex-direction:column; gap:10px; margin-bottom:16px; }
+    .chip-row { display:flex; gap:8px; overflow-x:auto; padding-bottom:4px; scrollbar-width:none; }
+    .chip-row::-webkit-scrollbar { display:none; }
+    .chip { white-space:nowrap; padding:6px 12px; border-radius:999px; border:1px solid var(--border); background:#fff; color:var(--text-muted); font-size:0.82rem; font-weight:600; cursor:pointer; }
+    .chip.active { background:#ecfdf5; color:var(--primary-dark); border-color:var(--primary-light); }
+
+    .deep-card { border:1px solid var(--border); border-radius:14px; padding:18px; margin-bottom:14px; background:#fff; }
+    .deep-top { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; border-bottom:1px solid var(--border); padding-bottom:12px; margin-bottom:12px; }
+    .deep-bullets { padding-left:18px; margin:8px 0 14px; color:var(--text); }
+    .deep-bullets li { margin-bottom:6px; font-size:0.94rem; }
+    .dua-box { background:#f0fdf4; border:1px solid #bbf7d0; border-radius:12px; padding:12px 14px; }
+    .dua-label { font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--primary); margin-bottom:4px; }
+    .dua-quote { font-style:italic; color:var(--primary-dark); margin-top:6px; font-size:0.93rem; }
+
+    .situation-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:12px; margin-bottom:18px; }
+    .situation-card { border:1px solid var(--border); border-radius:14px; padding:14px; background:#fff; cursor:pointer; text-align:left; transition:border-color 0.2s ease, background-color 0.2s ease; }
+    .situation-card.active { border-color:var(--primary); background:#f0fdf4; }
+    .situation-title { font-weight:700; color:var(--primary-dark); margin-bottom:4px; }
+    .situation-desc { font-size:0.86rem; color:var(--text-muted); }
+
     .input-box { width:100%; max-width:400px; padding:12px 16px; border-radius:12px; border:2px solid var(--border); font-size:1rem; text-align:center; margin:12px auto; display:block; }
     .feedback { margin-top:12px; font-weight:600; min-height:24px; }
     .hidden { display:none !important; }
@@ -88,12 +134,15 @@
   </div>
   <div class="tabs">
     <button class="tab-btn active" data-tab="overview">Übersicht (99)</button>
+    <button class="tab-btn" data-tab="deep">Tiefe &amp; Stichpunkte</button>
+    <button class="tab-btn" data-tab="dua">Dua-Kompass</button>
     <button class="tab-btn" data-tab="flashcards">Karteikarten</button>
     <button class="tab-btn" data-tab="quiz">Quiz: Bedeutung</button>
     <button class="tab-btn" data-tab="reverse">Quiz: Name</button>
     <button class="tab-btn" data-tab="match">Paare zuordnen</button>
     <button class="tab-btn" data-tab="write">Schreibtraining</button>
   </div>
+
   <section id="tab-overview" class="tab-panel">
     <div class="card">
       <input type="text" id="searchInput" class="search-bar" placeholder="Suchen nach Name, Umschrift, Bedeutung oder Nummer...">
@@ -104,6 +153,28 @@
       <div id="namesGrid" class="names-grid"></div>
     </div>
   </section>
+
+  <section id="tab-deep" class="tab-panel hidden">
+    <div class="card">
+      <h2 style="font-size:1.15rem;color:var(--primary-dark);margin-bottom:6px;">Tiefere Bedeutungen &amp; Stichpunkte</h2>
+      <p style="font-size:0.9rem;color:var(--text-muted);margin-bottom:14px;">Jeder Name steht für ein Bedeutungsfeld, das über eine kurze Übersetzung hinausgeht.</p>
+      <div class="deep-controls">
+        <input type="text" id="deepSearch" class="search-bar" style="margin-bottom:0;" placeholder="Nach Name, Stichwort oder Thema filtern...">
+        <div id="deepCategoryChips" class="chip-row"></div>
+      </div>
+      <div id="deepList"></div>
+    </div>
+  </section>
+
+  <section id="tab-dua" class="tab-panel hidden">
+    <div class="card">
+      <h2 style="font-size:1.15rem;color:var(--primary-dark);margin-bottom:6px;">Dua-Kompass: Welcher Name passt zu deinem Anliegen?</h2>
+      <p style="font-size:0.9rem;color:var(--text-muted);margin-bottom:14px;">Wähle eine Lebenslage aus, um passende Namen und Beispiel-Bittgebete für eigene Duas zu sehen.</p>
+      <div id="situationGrid" class="situation-grid"></div>
+      <div id="duaResults"></div>
+    </div>
+  </section>
+
   <section id="tab-flashcards" class="tab-panel hidden">
     <div class="card" style="text-align:center;">
       <p style="color:var(--text-muted);margin-bottom:14px;">Klicke auf die Karte, um sie umzudrehen.</p>
@@ -117,6 +188,7 @@
           <div class="flashcard-face flashcard-back">
             <div style="font-size:0.85rem;text-transform:uppercase;letter-spacing:1px;opacity:0.8;margin-bottom:8px;">Bedeutung</div>
             <div style="font-size:1.5rem;font-weight:700;" id="fcMeaning">Der Allerbarmer</div>
+            <div style="font-size:0.92rem;opacity:0.92;margin-top:10px;max-width:420px;" id="fcDeep"></div>
           </div>
         </div>
       </div>
@@ -128,6 +200,7 @@
       </div>
     </div>
   </section>
+
   <section id="tab-quiz" class="tab-panel hidden">
     <div class="card" style="text-align:center;">
       <p style="color:var(--text-muted);font-size:0.9rem;">Was bedeutet dieser Name?</p>
@@ -138,6 +211,7 @@
       <button id="qzNext" class="btn btn-primary" style="margin-top:16px;">Nächste Frage →</button>
     </div>
   </section>
+
   <section id="tab-reverse" class="tab-panel hidden">
     <div class="card" style="text-align:center;">
       <p style="color:var(--text-muted);font-size:0.9rem;">Welcher Name hat diese Bedeutung?</p>
@@ -147,6 +221,7 @@
       <button id="rvNext" class="btn btn-primary" style="margin-top:16px;">Nächste Frage →</button>
     </div>
   </section>
+
   <section id="tab-match" class="tab-panel hidden">
     <div class="card">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
@@ -157,6 +232,7 @@
       <div id="matchFeedback" class="feedback" style="text-align:center;"></div>
     </div>
   </section>
+
   <section id="tab-write" class="tab-panel hidden">
     <div class="card" style="text-align:center;">
       <p style="color:var(--text-muted);font-size:0.9rem;">Gib die Umschrift (z. B. Ar-Rahman) für diese Bedeutung ein:</p>
@@ -174,152 +250,1710 @@
 </div>
 <script>
 let NAMES_DATA = [
-  { "id": 1, "arabic": "الرَّحْمَنُ", "translit": "Ar-Rahman", "meaning": "Der Allerbarmer" },
-  { "id": 2, "arabic": "الرَّحِيمُ", "translit": "Ar-Rahim", "meaning": "Der Barmherzige" },
-  { "id": 3, "arabic": "الْمَلِكُ", "translit": "Al-Malik", "meaning": "Der König" },
-  { "id": 4, "arabic": "الْقُدُّوسُ", "translit": "Al-Quddus", "meaning": "Der Heilige" },
-  { "id": 5, "arabic": "السَّلَامُ", "translit": "As-Salam", "meaning": "Der Frieden" },
-  { "id": 6, "arabic": "الْمُؤْمِنُ", "translit": "Al-Mu'min", "meaning": "Der Gewährer der Sicherheit" },
-  { "id": 7, "arabic": "الْمُهَيْمِنُ", "translit": "Al-Muhaymin", "meaning": "Der Beschützer / Wächter" },
-  { "id": 8, "arabic": "الْعَزِيزُ", "translit": "Al-Aziz", "meaning": "Der Allmächtige" },
-  { "id": 9, "arabic": "الْجَبَّارُ", "translit": "Al-Jabbar", "meaning": "Der Unterwerfende / Gewaltige" },
-  { "id": 10, "arabic": "الْمُتَكَبِّرُ", "translit": "Al-Mutakabbir", "meaning": "Der Erhabene / Stolze" },
-  { "id": 11, "arabic": "الْخَالِقُ", "translit": "Al-Khaliq", "meaning": "Der Schöpfer" },
-  { "id": 12, "arabic": "الْبَارِئُ", "translit": "Al-Bari'", "meaning": "Der Erschaffer" },
-  { "id": 13, "arabic": "الْمُصَوِّرُ", "translit": "Al-Musawwir", "meaning": "Der Bildner / Gestalter" },
-  { "id": 14, "arabic": "الْغَفَّارُ", "translit": "Al-Ghaffar", "meaning": "Der Allvergebende" },
-  { "id": 15, "arabic": "الْقَهَّارُ", "translit": "Al-Qahhar", "meaning": "Der Allbezwingende" },
-  { "id": 16, "arabic": "الْوَهَّابُ", "translit": "Al-Wahhab", "meaning": "Der Gebende" },
-  { "id": 17, "arabic": "الرَّزَّاقُ", "translit": "Ar-Razzaq", "meaning": "Der Versorger" },
-  { "id": 18, "arabic": "الْفَتَّاحُ", "translit": "Al-Fattah", "meaning": "Der Öffner / Richter" },
-  { "id": 19, "arabic": "الْعَلِيمُ", "translit": "Al-Alim", "meaning": "Der Allwissende" },
-  { "id": 20, "arabic": "الْقَابِضُ", "translit": "Al-Qabid", "meaning": "Der Einengende / Zurückhaltende" },
-  { "id": 21, "arabic": "الْبَاسِطُ", "translit": "Al-Basit", "meaning": "Der Erweiternde / Ausbreitende" },
-  { "id": 22, "arabic": "الْخَافِضُ", "translit": "Al-Khafid", "meaning": "Der Erniedrigende" },
-  { "id": 23, "arabic": "الرَّافِعُ", "translit": "Ar-Rafi'", "meaning": "Der Erhöhende" },
-  { "id": 24, "arabic": "الْمُعِزُّ", "translit": "Al-Mu'izz", "meaning": "Der Ehrende" },
-  { "id": 25, "arabic": "الْمُذِلُّ", "translit": "Al-Mudhill", "meaning": "Der Demütigende" },
-  { "id": 26, "arabic": "السَّمِيعُ", "translit": "As-Sami'", "meaning": "Der Allhörende" },
-  { "id": 27, "arabic": "الْبَصِيرُ", "translit": "Al-Basir", "meaning": "Der Allsehende" },
-  { "id": 28, "arabic": "الْحَكَمُ", "translit": "Al-Hakam", "meaning": "Der Richter" },
-  { "id": 29, "arabic": "الْعَدْلُ", "translit": "Al-Adl", "meaning": "Der Gerechte" },
-  { "id": 30, "arabic": "اللَّطِيفُ", "translit": "Al-Latif", "meaning": "Der Feinfühlige / Gütige" },
-  { "id": 31, "arabic": "الْخَبِيرُ", "translit": "Al-Khabir", "meaning": "Der Kundige" },
-  { "id": 32, "arabic": "الْحَلِيمُ", "translit": "Al-Halim", "meaning": "Der Nachsichtige / Milde" },
-  { "id": 33, "arabic": "الْعَظِيمُ", "translit": "Al-Azim", "meaning": "Der Großartige" },
-  { "id": 34, "arabic": "الْغَفُورُ", "translit": "Al-Ghafur", "meaning": "Der Allverzeihende" },
-  { "id": 35, "arabic": "الشَّكُورُ", "translit": "Ash-Shakur", "meaning": "Der Dankbare / Anerkennende" },
-  { "id": 36, "arabic": "الْعَلِيُّ", "translit": "Al-Aliyy", "meaning": "Der Allerhöchste" },
-  { "id": 37, "arabic": "الْكَبِيرُ", "translit": "Al-Kabir", "meaning": "Der Große" },
-  { "id": 38, "arabic": "الْحَفِيظُ", "translit": "Al-Hafiz", "meaning": "Der Bewahrende" },
-  { "id": 39, "arabic": "الْمُقِيتُ", "translit": "Al-Muqit", "meaning": "Der Nährende / Erhaltende" },
-  { "id": 40, "arabic": "الْحَسِيبُ", "translit": "Al-Hasib", "meaning": "Der Abrechnende" },
-  { "id": 41, "arabic": "الْجَلِيلُ", "translit": "Al-Jalil", "meaning": "Der Majestätische" },
-  { "id": 42, "arabic": "الْكَرِيمُ", "translit": "Al-Karim", "meaning": "Der Großzügige / Edle" },
-  { "id": 43, "arabic": "الرَّقِيبُ", "translit": "Ar-Raqib", "meaning": "Der Wachsame" },
-  { "id": 44, "arabic": "الْمُجِيبُ", "translit": "Al-Mujib", "meaning": "Der Erhörende" },
-  { "id": 45, "arabic": "الْوَاسِعُ", "translit": "Al-Wasi'", "meaning": "Der Allumfassende" },
-  { "id": 46, "arabic": "الْحَكِيمُ", "translit": "Al-Hakim", "meaning": "Der Allweise" },
-  { "id": 47, "arabic": "الْوَدُودُ", "translit": "Al-Wadud", "meaning": "Der Liebevolle" },
-  { "id": 48, "arabic": "الْمَجِيدُ", "translit": "Al-Majid", "meaning": "Der Ruhmreiche" },
-  { "id": 49, "arabic": "الْبَاعِثُ", "translit": "Al-Ba'ith", "meaning": "Der Wiedererweckende" },
-  { "id": 50, "arabic": "الشَّهِيدُ", "translit": "Ash-Shahid", "meaning": "Der Zeuge" },
-  { "id": 51, "arabic": "الْحَقُّ", "translit": "Al-Haqq", "meaning": "Die Wahrheit" },
-  { "id": 52, "arabic": "الْوَكِيلُ", "translit": "Al-Wakil", "meaning": "Der Vertrauenswürdige / Sachwalter" },
-  { "id": 53, "arabic": "الْقَوِيُّ", "translit": "Al-Qawiyy", "meaning": "Der Starke" },
-  { "id": 54, "arabic": "الْمَتِينُ", "translit": "Al-Matin", "meaning": "Der Standhafte / Feste" },
-  { "id": 55, "arabic": "الْوَلِيُّ", "translit": "Al-Waliyy", "meaning": "Der Schutzherr / Freund" },
-  { "id": 56, "arabic": "الْحَمِيدُ", "translit": "Al-Hamid", "meaning": "Der Lobenswürdige" },
-  { "id": 57, "arabic": "الْمُحْصِي", "translit": "Al-Muhsi", "meaning": "Der Zählende / Erfassende" },
-  { "id": 58, "arabic": "الْمُبْدِئُ", "translit": "Al-Mubdi'", "meaning": "Der Beginnende / Urheber" },
-  { "id": 59, "arabic": "الْمُعِيدُ", "translit": "Al-Mu'id", "meaning": "Der Wiederherstellende" },
-  { "id": 60, "arabic": "الْمُحْيِي", "translit": "Al-Muhyi", "meaning": "Der Lebensspendende" },
-  { "id": 61, "arabic": "الْمُمِيتُ", "translit": "Al-Mumit", "meaning": "Der Sterbenlassende" },
-  { "id": 62, "arabic": "الْحَيُّ", "translit": "Al-Hayy", "meaning": "Der Lebendige" },
-  { "id": 63, "arabic": "الْقَيُّومُ", "translit": "Al-Qayyum", "meaning": "Der Beständige" },
-  { "id": 64, "arabic": "الْوَاجِدُ", "translit": "Al-Wajid", "meaning": "Der Findende / Vollkommene" },
-  { "id": 65, "arabic": "الْمَاجِدُ", "translit": "Al-Majid", "meaning": "Der Edle / Herrliche" },
-  { "id": 66, "arabic": "الْوَاحِدُ", "translit": "Al-Wahid", "meaning": "Der Eine" },
-  { "id": 67, "arabic": "الْأَحَدُ", "translit": "Al-Ahad", "meaning": "Der Einzige" },
-  { "id": 68, "arabic": "الصَّمَدُ", "translit": "As-Samad", "meaning": "Der Absolute / Unabhängige" },
-  { "id": 69, "arabic": "الْقَادِرُ", "translit": "Al-Qadir", "meaning": "Der Mächtige" },
-  { "id": 70, "arabic": "الْمُقْتَدِرُ", "translit": "Al-Muqtadir", "meaning": "Der Allvermögende" },
-  { "id": 71, "arabic": "الْمُقَدِّمُ", "translit": "Al-Muqaddim", "meaning": "Der Voranstellende" },
-  { "id": 72, "arabic": "الْمُؤَخِّرُ", "translit": "Al-Mu'akhkhir", "meaning": "Der Zurückstellende" },
-  { "id": 73, "arabic": "الْأَوَّلُ", "translit": "Al-Awwal", "meaning": "Der Erste" },
-  { "id": 74, "arabic": "الْآخِرُ", "translit": "Al-Akhir", "meaning": "Der Letzte" },
-  { "id": 75, "arabic": "الظَّاهِرُ", "translit": "Az-Zahir", "meaning": "Der Offenkundige" },
-  { "id": 76, "arabic": "الْبَاطِنُ", "translit": "Al-Batin", "meaning": "Der Verborgene" },
-  { "id": 77, "arabic": "الْوَالِي", "translit": "Al-Wali", "meaning": "Der Herrschende / Regierende" },
-  { "id": 78, "arabic": "الْمُتَعَالِي", "translit": "Al-Muta'ali", "meaning": "Der Hocherhabene" },
-  { "id": 79, "arabic": "الْبَرُّ", "translit": "Al-Barr", "meaning": "Der Gütige / Wohltätige" },
-  { "id": 80, "arabic": "التَّوَّابُ", "translit": "At-Tawwab", "meaning": "Der Reue Annehmende" },
-  { "id": 81, "arabic": "الْمُنْتَقِمُ", "translit": "Al-Muntaqim", "meaning": "Der Vergeltende" },
-  { "id": 82, "arabic": "الْعَفُوُّ", "translit": "Al-Afuww", "meaning": "Der Verzeihende / Nachsichtige" },
-  { "id": 83, "arabic": "الرَّءُوفُ", "translit": "Ar-Ra'uf", "meaning": "Der Mitleidige / Sanftmütige" },
-  { "id": 84, "arabic": "مَالِكُ الْمُلْكِ", "translit": "Malik-ul-Mulk", "meaning": "Der Besitzer der Herrschaft" },
-  { "id": 85, "arabic": "ذُو الْجَلَالِ وَالْإِكْرَامِ", "translit": "Dhul-Jalali wal-Ikram", "meaning": "Der Herr der Majestät und Großmut" },
-  { "id": 86, "arabic": "الْمُقْسِطُ", "translit": "Al-Muqsit", "meaning": "Der Unparteiische / Gerechte" },
-  { "id": 87, "arabic": "الْجَامِعُ", "translit": "Al-Jami'", "meaning": "Der Versammelnde" },
-  { "id": 88, "arabic": "الْغَنِيُّ", "translit": "Al-Ghaniyy", "meaning": "Der Reiche / Unbedürftige" },
-  { "id": 89, "arabic": "الْمُغْنِي", "translit": "Al-Mughni", "meaning": "Der Bereichernde" },
-  { "id": 90, "arabic": "الْمَانِعُ", "translit": "Al-Mani'", "meaning": "Der Verwehrende / Beschützende" },
-  { "id": 91, "arabic": "الضَّارُّ", "translit": "Ad-Darr", "meaning": "Der Schaden Zufügende" },
-  { "id": 92, "arabic": "النَّافِعُ", "translit": "An-Nafi'", "meaning": "Der Nutzen Bringende" },
-  { "id": 93, "arabic": "النُّورُ", "translit": "An-Nur", "meaning": "Das Licht" },
-  { "id": 94, "arabic": "الْهَادِي", "translit": "Al-Hadi", "meaning": "Der Rechtleitende" },
-  { "id": 95, "arabic": "الْبَدِيعُ", "translit": "Al-Badi'", "meaning": "Der Einzigartige Schöpfer" },
-  { "id": 96, "arabic": "الْبَاقِي", "translit": "Al-Baqi", "meaning": "Der Ewig Bleibende" },
-  { "id": 97, "arabic": "الْوَارِثُ", "translit": "Al-Warith", "meaning": "Der Erbe" },
-  { "id": 98, "arabic": "الرَّشِيدُ", "translit": "Ar-Rashid", "meaning": "Der Rechtweisende" },
-  { "id": 99, "arabic": "الصَّبُورُ", "translit": "As-Sabur", "meaning": "Der Geduldige" }
+  {
+    "id": 1,
+    "arabic": "الرَّحْمَنُ",
+    "translit": "Ar-Rahman",
+    "meaning": "Der Allerbarmer",
+    "category": "Barmherzigkeit & Vergebung",
+    "bullets": [
+      "Umfassende, allgegenwärtige Barmherzigkeit, die im Diesseits auf alle Geschöpfe wirkt.",
+      "Zeigt eine Güte, die nicht erst verdient werden muss, sondern aus reiner Gnade fließt.",
+      "Eröffnet den Zugang zu Gebet, Trost und Hoffnung auf Gottes Zuwendung."
+    ],
+    "dua_fit": "Für Frieden im Herzen, Trost in schweren Zeiten, Erleichterung im Alltag und Segen für alle Menschen.",
+    "dua_example": "Ya Rahman, umfasse meine Familie und mich mit deiner weiten Barmherzigkeit und nimm uns jede Schwere."
+  },
+  {
+    "id": 2,
+    "arabic": "الرَّحِيمُ",
+    "translit": "Ar-Rahim",
+    "meaning": "Der Barmherzige",
+    "category": "Barmherzigkeit & Vergebung",
+    "bullets": [
+      "Besonders tiefe, anhaltende Zuwendung vor allem gegenüber den Gläubigen.",
+      "Steht oft im Zusammenhang mit Lohn, Annahme von Taten und barmherziger Begleitung.",
+      "Verbindet Strenge/Gerechtigkeit mit bleibender Nähe."
+    ],
+    "dua_fit": "Für die Annahme guter Taten, Sanftmut im Umgang mit anderen und Gnade im Jenseits.",
+    "dua_example": "Ya Rahim, sei mir barmherzig in meiner Schwäche und führe mich zu dir zurück."
+  },
+  {
+    "id": 3,
+    "arabic": "الْمَلِكُ",
+    "translit": "Al-Malik",
+    "meaning": "Der König",
+    "category": "Erhabenheit & Größe",
+    "bullets": [
+      "Lenkt den Blick auf „Der König“ als unantastbare Souveränität.",
+      "Setzt menschliche Grenzen und Konflikte in einen größeren Rahmen.",
+      "Verbindet Ehrfurcht mit innerer Ruhe."
+    ],
+    "dua_fit": "Für Stärke, Standhaftigkeit, Gerechtigkeit und Vertrauen auf „Der König“.",
+    "dua_example": "Ya Al-Malik, handle mit mir in deiner Eigenschaft als „Der König“ und führe mich zum Guten."
+  },
+  {
+    "id": 4,
+    "arabic": "الْقُدُّوسُ",
+    "translit": "Al-Quddus",
+    "meaning": "Der Heilige",
+    "category": "Erhabenheit & Größe",
+    "bullets": [
+      "Lenkt den Blick auf „Der Heilige“ als unantastbare Souveränität.",
+      "Setzt menschliche Grenzen und Konflikte in einen größeren Rahmen.",
+      "Verbindet Ehrfurcht mit innerer Ruhe."
+    ],
+    "dua_fit": "Für Stärke, Standhaftigkeit, Gerechtigkeit und Vertrauen auf „Der Heilige“.",
+    "dua_example": "Ya Al-Quddus, handle mit mir in deiner Eigenschaft als „Der Heilige“ und führe mich zum Guten."
+  },
+  {
+    "id": 5,
+    "arabic": "السَّلَامُ",
+    "translit": "As-Salam",
+    "meaning": "Der Frieden",
+    "category": "Barmherzigkeit & Vergebung",
+    "bullets": [
+      "Vertieft den Aspekt „Der Frieden“ als bleibende Eigenschaft göttlicher Zuwendung.",
+      "Verbindet innere Nähe mit Schutz vor Überforderung und Verzweiflung.",
+      "Hilft, eigene Maßstäbe im Umgang mit Mitmenschen zu klären."
+    ],
+    "dua_fit": "Für inneren Halt, Vergebung, Schutz und barmherzige Wendungen bei Themen rund um „Der Frieden“.",
+    "dua_example": "Ya As-Salam, handle mit mir in deiner Eigenschaft als „Der Frieden“ und führe mich zum Guten."
+  },
+  {
+    "id": 6,
+    "arabic": "الْمُؤْمِنُ",
+    "translit": "Al-Mu'min",
+    "meaning": "Der Gewährer der Sicherheit",
+    "category": "Barmherzigkeit & Vergebung",
+    "bullets": [
+      "Vertieft den Aspekt „Der Gewährer der Sicherheit“ als bleibende Eigenschaft göttlicher Zuwendung.",
+      "Verbindet innere Nähe mit Schutz vor Überforderung und Verzweiflung.",
+      "Hilft, eigene Maßstäbe im Umgang mit Mitmenschen zu klären."
+    ],
+    "dua_fit": "Für inneren Halt, Vergebung, Schutz und barmherzige Wendungen bei Themen rund um „Der Gewährer der Sicherheit“.",
+    "dua_example": "Ya Al-Mu'min, handle mit mir in deiner Eigenschaft als „Der Gewährer der Sicherheit“ und führe mich zum Guten."
+  },
+  {
+    "id": 7,
+    "arabic": "الْمُهَيْمِنُ",
+    "translit": "Al-Muhaymin",
+    "meaning": "Der Beschützer / Wächter",
+    "category": "Barmherzigkeit & Vergebung",
+    "bullets": [
+      "Vertieft den Aspekt „Der Beschützer / Wächter“ als bleibende Eigenschaft göttlicher Zuwendung.",
+      "Verbindet innere Nähe mit Schutz vor Überforderung und Verzweiflung.",
+      "Hilft, eigene Maßstäbe im Umgang mit Mitmenschen zu klären."
+    ],
+    "dua_fit": "Für inneren Halt, Vergebung, Schutz und barmherzige Wendungen bei Themen rund um „Der Beschützer / Wächter“.",
+    "dua_example": "Ya Al-Muhaymin, handle mit mir in deiner Eigenschaft als „Der Beschützer / Wächter“ und führe mich zum Guten."
+  },
+  {
+    "id": 8,
+    "arabic": "الْعَزِيزُ",
+    "translit": "Al-Aziz",
+    "meaning": "Der Allmächtige",
+    "category": "Erhabenheit & Größe",
+    "bullets": [
+      "Lenkt den Blick auf „Der Allmächtige“ als unantastbare Souveränität.",
+      "Setzt menschliche Grenzen und Konflikte in einen größeren Rahmen.",
+      "Verbindet Ehrfurcht mit innerer Ruhe."
+    ],
+    "dua_fit": "Für Stärke, Standhaftigkeit, Gerechtigkeit und Vertrauen auf „Der Allmächtige“.",
+    "dua_example": "Ya Al-Aziz, handle mit mir in deiner Eigenschaft als „Der Allmächtige“ und führe mich zum Guten."
+  },
+  {
+    "id": 9,
+    "arabic": "الْجَبَّارُ",
+    "translit": "Al-Jabbar",
+    "meaning": "Der Unterwerfende / Gewaltige",
+    "category": "Wandel & Prüfung",
+    "bullets": [
+      "Beschreibt „Der Unterwerfende / Gewaltige“ als dynamisches Wirken in Zeit und Entwicklung.",
+      "Zeigt, dass Zustände veränderbar sind und nichts dauerhaft festgefroren ist.",
+      "Lädt zu Reflexion und bewusster Haltung ein."
+    ],
+    "dua_fit": "Für Wendepunkte, innere Neuausrichtung und Begleitung bei „Der Unterwerfende / Gewaltige“.",
+    "dua_example": "Ya Al-Jabbar, handle mit mir in deiner Eigenschaft als „Der Unterwerfende / Gewaltige“ und führe mich zum Guten."
+  },
+  {
+    "id": 10,
+    "arabic": "الْمُتَكَبِّرُ",
+    "translit": "Al-Mutakabbir",
+    "meaning": "Der Erhabene / Stolze",
+    "category": "Erhabenheit & Größe",
+    "bullets": [
+      "Lenkt den Blick auf „Der Erhabene / Stolze“ als unantastbare Souveränität.",
+      "Setzt menschliche Grenzen und Konflikte in einen größeren Rahmen.",
+      "Verbindet Ehrfurcht mit innerer Ruhe."
+    ],
+    "dua_fit": "Für Stärke, Standhaftigkeit, Gerechtigkeit und Vertrauen auf „Der Erhabene / Stolze“.",
+    "dua_example": "Ya Al-Mutakabbir, handle mit mir in deiner Eigenschaft als „Der Erhabene / Stolze“ und führe mich zum Guten."
+  },
+  {
+    "id": 11,
+    "arabic": "الْخَالِقُ",
+    "translit": "Al-Khaliq",
+    "meaning": "Der Schöpfer",
+    "category": "Erhabenheit & Größe",
+    "bullets": [
+      "Lenkt den Blick auf „Der Schöpfer“ als unantastbare Souveränität.",
+      "Setzt menschliche Grenzen und Konflikte in einen größeren Rahmen.",
+      "Verbindet Ehrfurcht mit innerer Ruhe."
+    ],
+    "dua_fit": "Für Stärke, Standhaftigkeit, Gerechtigkeit und Vertrauen auf „Der Schöpfer“.",
+    "dua_example": "Ya Al-Khaliq, handle mit mir in deiner Eigenschaft als „Der Schöpfer“ und führe mich zum Guten."
+  },
+  {
+    "id": 12,
+    "arabic": "الْبَارِئُ",
+    "translit": "Al-Bari'",
+    "meaning": "Der Erschaffer",
+    "category": "Wandel & Prüfung",
+    "bullets": [
+      "Beschreibt „Der Erschaffer“ als dynamisches Wirken in Zeit und Entwicklung.",
+      "Zeigt, dass Zustände veränderbar sind und nichts dauerhaft festgefroren ist.",
+      "Lädt zu Reflexion und bewusster Haltung ein."
+    ],
+    "dua_fit": "Für Wendepunkte, innere Neuausrichtung und Begleitung bei „Der Erschaffer“.",
+    "dua_example": "Ya Al-Bari', handle mit mir in deiner Eigenschaft als „Der Erschaffer“ und führe mich zum Guten."
+  },
+  {
+    "id": 13,
+    "arabic": "الْمُصَوِّرُ",
+    "translit": "Al-Musawwir",
+    "meaning": "Der Bildner / Gestalter",
+    "category": "Erhabenheit & Größe",
+    "bullets": [
+      "Lenkt den Blick auf „Der Bildner / Gestalter“ als unantastbare Souveränität.",
+      "Setzt menschliche Grenzen und Konflikte in einen größeren Rahmen.",
+      "Verbindet Ehrfurcht mit innerer Ruhe."
+    ],
+    "dua_fit": "Für Stärke, Standhaftigkeit, Gerechtigkeit und Vertrauen auf „Der Bildner / Gestalter“.",
+    "dua_example": "Ya Al-Musawwir, handle mit mir in deiner Eigenschaft als „Der Bildner / Gestalter“ und führe mich zum Guten."
+  },
+  {
+    "id": 14,
+    "arabic": "الْغَفَّارُ",
+    "translit": "Al-Ghaffar",
+    "meaning": "Der Allvergebende",
+    "category": "Barmherzigkeit & Vergebung",
+    "bullets": [
+      "Verdeckt Fehler und Sünden immer wieder, selbst wenn sie sich wiederholen.",
+      "Schützt den Ruf eines Menschen, indem Fehltritte nicht bloßgestellt werden.",
+      "Lädt zur ehrlichen Rückkehr (Tauba) ohne Verzweiflung ein."
+    ],
+    "dua_fit": "Wenn man sich schämt, wiederholt gestrauchelt ist und Schutz vor Bloßstellung sucht.",
+    "dua_example": "Ya Ghaffar, vergib meine verborgenen und offenen Fehler und decke meine Schwächen zu."
+  },
+  {
+    "id": 15,
+    "arabic": "الْقَهَّارُ",
+    "translit": "Al-Qahhar",
+    "meaning": "Der Allbezwingende",
+    "category": "Wandel & Prüfung",
+    "bullets": [
+      "Beschreibt „Der Allbezwingende“ als dynamisches Wirken in Zeit und Entwicklung.",
+      "Zeigt, dass Zustände veränderbar sind und nichts dauerhaft festgefroren ist.",
+      "Lädt zu Reflexion und bewusster Haltung ein."
+    ],
+    "dua_fit": "Für Wendepunkte, innere Neuausrichtung und Begleitung bei „Der Allbezwingende“.",
+    "dua_example": "Ya Al-Qahhar, handle mit mir in deiner Eigenschaft als „Der Allbezwingende“ und führe mich zum Guten."
+  },
+  {
+    "id": 16,
+    "arabic": "الْوَهَّابُ",
+    "translit": "Al-Wahhab",
+    "meaning": "Der Gebende",
+    "category": "Versorgung & Segen",
+    "bullets": [
+      "Betont „Der Gebende“ als Quelle jenseits rein materieller Berechnungen.",
+      "Erinnert daran, dass Fülle und Mangel in weiser Ordnung stehen.",
+      "Fördert Dankbarkeit und Unabhängigkeit von äußerem Druck."
+    ],
+    "dua_fit": "Für Segen, Auskommen, Verantwortung und gesunde Haltung bei „Der Gebende“.",
+    "dua_example": "Ya Al-Wahhab, handle mit mir in deiner Eigenschaft als „Der Gebende“ und führe mich zum Guten."
+  },
+  {
+    "id": 17,
+    "arabic": "الرَّزَّاقُ",
+    "translit": "Ar-Razzaq",
+    "meaning": "Der Versorger",
+    "category": "Versorgung & Segen",
+    "bullets": [
+      "Sichert nicht nur Geld, sondern Nahrung, Gesundheit, Zeit, Wissen und innere Ruhe.",
+      "Verteilt Rizq nach Weisheit – manchmal als Fülle, manchmal als Prüfung.",
+      "Befreit von der Angst, dass andere Menschen den eigenen Lebensweg kontrollieren."
+    ],
+    "dua_fit": "Für halal-Einkommen, berufliche Türen, Gesundheit und Dankbarkeit bei wenig wie viel.",
+    "dua_example": "Ya Razzaq, versorge mich mit gesegnetem Rizq und bewahre mein Herz vor Gier und Sorge."
+  },
+  {
+    "id": 18,
+    "arabic": "الْفَتَّاحُ",
+    "translit": "Al-Fattah",
+    "meaning": "Der Öffner / Richter",
+    "category": "Führung & Klarheit",
+    "bullets": [
+      "Öffnet verschlossene Wege, Herzen, Erkenntnisse und Auswege aus Sackgassen.",
+      "Entscheidet in Streit- oder Lebensfragen mit unbestechlicher Weisheit.",
+      "Verbindet Neubeginn mit Gerechtigkeit."
+    ],
+    "dua_fit": "Bei Entscheidungen, Prüfungen, Jobsuche, Blockaden oder wenn man einen echten Neuanfang braucht.",
+    "dua_example": "Ya Fattah, öffne mir die Türen zu Wissen, Klarheit und einem guten Ausgang."
+  },
+  {
+    "id": 19,
+    "arabic": "الْعَلِيمُ",
+    "translit": "Al-Alim",
+    "meaning": "Der Allwissende",
+    "category": "Führung & Klarheit",
+    "bullets": [
+      "Steht für „Der Allwissende“ ohne blinde Flecken oder Selbsttäuschung.",
+      "Hilft, Schein und Sein im Alltag sauber zu unterscheiden.",
+      "Stärkt Vertrauen, wenn Zusammenhänge noch nicht sichtbar sind."
+    ],
+    "dua_fit": "Für Klarheit, Erkenntnis, gute Entscheidungen und Orientierung im Sinne von „Der Allwissende“.",
+    "dua_example": "Ya Al-Alim, handle mit mir in deiner Eigenschaft als „Der Allwissende“ und führe mich zum Guten."
+  },
+  {
+    "id": 20,
+    "arabic": "الْقَابِضُ",
+    "translit": "Al-Qabid",
+    "meaning": "Der Einengende / Zurückhaltende",
+    "category": "Wandel & Prüfung",
+    "bullets": [
+      "Beschreibt „Der Einengende / Zurückhaltende“ als dynamisches Wirken in Zeit und Entwicklung.",
+      "Zeigt, dass Zustände veränderbar sind und nichts dauerhaft festgefroren ist.",
+      "Lädt zu Reflexion und bewusster Haltung ein."
+    ],
+    "dua_fit": "Für Wendepunkte, innere Neuausrichtung und Begleitung bei „Der Einengende / Zurückhaltende“.",
+    "dua_example": "Ya Al-Qabid, handle mit mir in deiner Eigenschaft als „Der Einengende / Zurückhaltende“ und führe mich zum Guten."
+  },
+  {
+    "id": 21,
+    "arabic": "الْبَاسِطُ",
+    "translit": "Al-Basit",
+    "meaning": "Der Erweiternde / Ausbreitende",
+    "category": "Versorgung & Segen",
+    "bullets": [
+      "Betont „Der Erweiternde / Ausbreitende“ als Quelle jenseits rein materieller Berechnungen.",
+      "Erinnert daran, dass Fülle und Mangel in weiser Ordnung stehen.",
+      "Fördert Dankbarkeit und Unabhängigkeit von äußerem Druck."
+    ],
+    "dua_fit": "Für Segen, Auskommen, Verantwortung und gesunde Haltung bei „Der Erweiternde / Ausbreitende“.",
+    "dua_example": "Ya Al-Basit, handle mit mir in deiner Eigenschaft als „Der Erweiternde / Ausbreitende“ und führe mich zum Guten."
+  },
+  {
+    "id": 22,
+    "arabic": "الْخَافِضُ",
+    "translit": "Al-Khafid",
+    "meaning": "Der Erniedrigende",
+    "category": "Wandel & Prüfung",
+    "bullets": [
+      "Beschreibt „Der Erniedrigende“ als dynamisches Wirken in Zeit und Entwicklung.",
+      "Zeigt, dass Zustände veränderbar sind und nichts dauerhaft festgefroren ist.",
+      "Lädt zu Reflexion und bewusster Haltung ein."
+    ],
+    "dua_fit": "Für Wendepunkte, innere Neuausrichtung und Begleitung bei „Der Erniedrigende“.",
+    "dua_example": "Ya Al-Khafid, handle mit mir in deiner Eigenschaft als „Der Erniedrigende“ und führe mich zum Guten."
+  },
+  {
+    "id": 23,
+    "arabic": "الرَّافِعُ",
+    "translit": "Ar-Rafi'",
+    "meaning": "Der Erhöhende",
+    "category": "Wandel & Prüfung",
+    "bullets": [
+      "Beschreibt „Der Erhöhende“ als dynamisches Wirken in Zeit und Entwicklung.",
+      "Zeigt, dass Zustände veränderbar sind und nichts dauerhaft festgefroren ist.",
+      "Lädt zu Reflexion und bewusster Haltung ein."
+    ],
+    "dua_fit": "Für Wendepunkte, innere Neuausrichtung und Begleitung bei „Der Erhöhende“.",
+    "dua_example": "Ya Ar-Rafi', handle mit mir in deiner Eigenschaft als „Der Erhöhende“ und führe mich zum Guten."
+  },
+  {
+    "id": 24,
+    "arabic": "الْمُعِزُّ",
+    "translit": "Al-Mu'izz",
+    "meaning": "Der Ehrende",
+    "category": "Wandel & Prüfung",
+    "bullets": [
+      "Beschreibt „Der Ehrende“ als dynamisches Wirken in Zeit und Entwicklung.",
+      "Zeigt, dass Zustände veränderbar sind und nichts dauerhaft festgefroren ist.",
+      "Lädt zu Reflexion und bewusster Haltung ein."
+    ],
+    "dua_fit": "Für Wendepunkte, innere Neuausrichtung und Begleitung bei „Der Ehrende“.",
+    "dua_example": "Ya Al-Mu'izz, handle mit mir in deiner Eigenschaft als „Der Ehrende“ und führe mich zum Guten."
+  },
+  {
+    "id": 25,
+    "arabic": "الْمُذِلُّ",
+    "translit": "Al-Mudhill",
+    "meaning": "Der Demütigende",
+    "category": "Wandel & Prüfung",
+    "bullets": [
+      "Beschreibt „Der Demütigende“ als dynamisches Wirken in Zeit und Entwicklung.",
+      "Zeigt, dass Zustände veränderbar sind und nichts dauerhaft festgefroren ist.",
+      "Lädt zu Reflexion und bewusster Haltung ein."
+    ],
+    "dua_fit": "Für Wendepunkte, innere Neuausrichtung und Begleitung bei „Der Demütigende“.",
+    "dua_example": "Ya Al-Mudhill, handle mit mir in deiner Eigenschaft als „Der Demütigende“ und führe mich zum Guten."
+  },
+  {
+    "id": 26,
+    "arabic": "السَّمِيعُ",
+    "translit": "As-Sami'",
+    "meaning": "Der Allhörende",
+    "category": "Wandel & Prüfung",
+    "bullets": [
+      "Beschreibt „Der Allhörende“ als dynamisches Wirken in Zeit und Entwicklung.",
+      "Zeigt, dass Zustände veränderbar sind und nichts dauerhaft festgefroren ist.",
+      "Lädt zu Reflexion und bewusster Haltung ein."
+    ],
+    "dua_fit": "Für Wendepunkte, innere Neuausrichtung und Begleitung bei „Der Allhörende“.",
+    "dua_example": "Ya As-Sami', handle mit mir in deiner Eigenschaft als „Der Allhörende“ und führe mich zum Guten."
+  },
+  {
+    "id": 27,
+    "arabic": "الْبَصِيرُ",
+    "translit": "Al-Basir",
+    "meaning": "Der Allsehende",
+    "category": "Wandel & Prüfung",
+    "bullets": [
+      "Beschreibt „Der Allsehende“ als dynamisches Wirken in Zeit und Entwicklung.",
+      "Zeigt, dass Zustände veränderbar sind und nichts dauerhaft festgefroren ist.",
+      "Lädt zu Reflexion und bewusster Haltung ein."
+    ],
+    "dua_fit": "Für Wendepunkte, innere Neuausrichtung und Begleitung bei „Der Allsehende“.",
+    "dua_example": "Ya Al-Basir, handle mit mir in deiner Eigenschaft als „Der Allsehende“ und führe mich zum Guten."
+  },
+  {
+    "id": 28,
+    "arabic": "الْحَكَمُ",
+    "translit": "Al-Hakam",
+    "meaning": "Der Richter",
+    "category": "Erhabenheit & Größe",
+    "bullets": [
+      "Lenkt den Blick auf „Der Richter“ als unantastbare Souveränität.",
+      "Setzt menschliche Grenzen und Konflikte in einen größeren Rahmen.",
+      "Verbindet Ehrfurcht mit innerer Ruhe."
+    ],
+    "dua_fit": "Für Stärke, Standhaftigkeit, Gerechtigkeit und Vertrauen auf „Der Richter“.",
+    "dua_example": "Ya Al-Hakam, handle mit mir in deiner Eigenschaft als „Der Richter“ und führe mich zum Guten."
+  },
+  {
+    "id": 29,
+    "arabic": "الْعَدْلُ",
+    "translit": "Al-Adl",
+    "meaning": "Der Gerechte",
+    "category": "Erhabenheit & Größe",
+    "bullets": [
+      "Lenkt den Blick auf „Der Gerechte“ als unantastbare Souveränität.",
+      "Setzt menschliche Grenzen und Konflikte in einen größeren Rahmen.",
+      "Verbindet Ehrfurcht mit innerer Ruhe."
+    ],
+    "dua_fit": "Für Stärke, Standhaftigkeit, Gerechtigkeit und Vertrauen auf „Der Gerechte“.",
+    "dua_example": "Ya Al-Adl, handle mit mir in deiner Eigenschaft als „Der Gerechte“ und führe mich zum Guten."
+  },
+  {
+    "id": 30,
+    "arabic": "اللَّطِيفُ",
+    "translit": "Al-Latif",
+    "meaning": "Der Feinfühlige / Gütige",
+    "category": "Feinheit & Schutz",
+    "bullets": [
+      "Kennt die feinsten Regungen der Seele, die niemand sonst wahrnimmt.",
+      "Wirkt oft unbemerkt und lenkt Umstände so, dass am Ende das Beste entsteht.",
+      "Verbindet Zartheit mit vollkommener Kenntnis aller Details."
+    ],
+    "dua_fit": "Bei unübersichtlichen Krisen, seelischer Enge, Ängsten und versteckten Sorgen.",
+    "dua_example": "Ya Latif, handle mit mir in deiner feinen Güte und lenke das Unbekannte zu meinem Besten."
+  },
+  {
+    "id": 31,
+    "arabic": "الْخَبِيرُ",
+    "translit": "Al-Khabir",
+    "meaning": "Der Kundige",
+    "category": "Führung & Klarheit",
+    "bullets": [
+      "Steht für „Der Kundige“ ohne blinde Flecken oder Selbsttäuschung.",
+      "Hilft, Schein und Sein im Alltag sauber zu unterscheiden.",
+      "Stärkt Vertrauen, wenn Zusammenhänge noch nicht sichtbar sind."
+    ],
+    "dua_fit": "Für Klarheit, Erkenntnis, gute Entscheidungen und Orientierung im Sinne von „Der Kundige“.",
+    "dua_example": "Ya Al-Khabir, handle mit mir in deiner Eigenschaft als „Der Kundige“ und führe mich zum Guten."
+  },
+  {
+    "id": 32,
+    "arabic": "الْحَلِيمُ",
+    "translit": "Al-Halim",
+    "meaning": "Der Nachsichtige / Milde",
+    "category": "Barmherzigkeit & Vergebung",
+    "bullets": [
+      "Vertieft den Aspekt „Der Nachsichtige / Milde“ als bleibende Eigenschaft göttlicher Zuwendung.",
+      "Verbindet innere Nähe mit Schutz vor Überforderung und Verzweiflung.",
+      "Hilft, eigene Maßstäbe im Umgang mit Mitmenschen zu klären."
+    ],
+    "dua_fit": "Für inneren Halt, Vergebung, Schutz und barmherzige Wendungen bei Themen rund um „Der Nachsichtige / Milde“.",
+    "dua_example": "Ya Al-Halim, handle mit mir in deiner Eigenschaft als „Der Nachsichtige / Milde“ und führe mich zum Guten."
+  },
+  {
+    "id": 33,
+    "arabic": "الْعَظِيمُ",
+    "translit": "Al-Azim",
+    "meaning": "Der Großartige",
+    "category": "Erhabenheit & Größe",
+    "bullets": [
+      "Lenkt den Blick auf „Der Großartige“ als unantastbare Souveränität.",
+      "Setzt menschliche Grenzen und Konflikte in einen größeren Rahmen.",
+      "Verbindet Ehrfurcht mit innerer Ruhe."
+    ],
+    "dua_fit": "Für Stärke, Standhaftigkeit, Gerechtigkeit und Vertrauen auf „Der Großartige“.",
+    "dua_example": "Ya Al-Azim, handle mit mir in deiner Eigenschaft als „Der Großartige“ und führe mich zum Guten."
+  },
+  {
+    "id": 34,
+    "arabic": "الْغَفُورُ",
+    "translit": "Al-Ghafur",
+    "meaning": "Der Allverzeihende",
+    "category": "Barmherzigkeit & Vergebung",
+    "bullets": [
+      "Vertieft den Aspekt „Der Allverzeihende“ als bleibende Eigenschaft göttlicher Zuwendung.",
+      "Verbindet innere Nähe mit Schutz vor Überforderung und Verzweiflung.",
+      "Hilft, eigene Maßstäbe im Umgang mit Mitmenschen zu klären."
+    ],
+    "dua_fit": "Für inneren Halt, Vergebung, Schutz und barmherzige Wendungen bei Themen rund um „Der Allverzeihende“.",
+    "dua_example": "Ya Al-Ghafur, handle mit mir in deiner Eigenschaft als „Der Allverzeihende“ und führe mich zum Guten."
+  },
+  {
+    "id": 35,
+    "arabic": "الشَّكُورُ",
+    "translit": "Ash-Shakur",
+    "meaning": "Der Dankbare / Anerkennende",
+    "category": "Barmherzigkeit & Vergebung",
+    "bullets": [
+      "Vertieft den Aspekt „Der Dankbare / Anerkennende“ als bleibende Eigenschaft göttlicher Zuwendung.",
+      "Verbindet innere Nähe mit Schutz vor Überforderung und Verzweiflung.",
+      "Hilft, eigene Maßstäbe im Umgang mit Mitmenschen zu klären."
+    ],
+    "dua_fit": "Für inneren Halt, Vergebung, Schutz und barmherzige Wendungen bei Themen rund um „Der Dankbare / Anerkennende“.",
+    "dua_example": "Ya Ash-Shakur, handle mit mir in deiner Eigenschaft als „Der Dankbare / Anerkennende“ und führe mich zum Guten."
+  },
+  {
+    "id": 36,
+    "arabic": "الْعَلِيُّ",
+    "translit": "Al-Aliyy",
+    "meaning": "Der Allerhöchste",
+    "category": "Wandel & Prüfung",
+    "bullets": [
+      "Beschreibt „Der Allerhöchste“ als dynamisches Wirken in Zeit und Entwicklung.",
+      "Zeigt, dass Zustände veränderbar sind und nichts dauerhaft festgefroren ist.",
+      "Lädt zu Reflexion und bewusster Haltung ein."
+    ],
+    "dua_fit": "Für Wendepunkte, innere Neuausrichtung und Begleitung bei „Der Allerhöchste“.",
+    "dua_example": "Ya Al-Aliyy, handle mit mir in deiner Eigenschaft als „Der Allerhöchste“ und führe mich zum Guten."
+  },
+  {
+    "id": 37,
+    "arabic": "الْكَبِيرُ",
+    "translit": "Al-Kabir",
+    "meaning": "Der Große",
+    "category": "Erhabenheit & Größe",
+    "bullets": [
+      "Lenkt den Blick auf „Der Große“ als unantastbare Souveränität.",
+      "Setzt menschliche Grenzen und Konflikte in einen größeren Rahmen.",
+      "Verbindet Ehrfurcht mit innerer Ruhe."
+    ],
+    "dua_fit": "Für Stärke, Standhaftigkeit, Gerechtigkeit und Vertrauen auf „Der Große“.",
+    "dua_example": "Ya Al-Kabir, handle mit mir in deiner Eigenschaft als „Der Große“ und führe mich zum Guten."
+  },
+  {
+    "id": 38,
+    "arabic": "الْحَفِيظُ",
+    "translit": "Al-Hafiz",
+    "meaning": "Der Bewahrende",
+    "category": "Barmherzigkeit & Vergebung",
+    "bullets": [
+      "Vertieft den Aspekt „Der Bewahrende“ als bleibende Eigenschaft göttlicher Zuwendung.",
+      "Verbindet innere Nähe mit Schutz vor Überforderung und Verzweiflung.",
+      "Hilft, eigene Maßstäbe im Umgang mit Mitmenschen zu klären."
+    ],
+    "dua_fit": "Für inneren Halt, Vergebung, Schutz und barmherzige Wendungen bei Themen rund um „Der Bewahrende“.",
+    "dua_example": "Ya Al-Hafiz, handle mit mir in deiner Eigenschaft als „Der Bewahrende“ und führe mich zum Guten."
+  },
+  {
+    "id": 39,
+    "arabic": "الْمُقِيتُ",
+    "translit": "Al-Muqit",
+    "meaning": "Der Nährende / Erhaltende",
+    "category": "Versorgung & Segen",
+    "bullets": [
+      "Betont „Der Nährende / Erhaltende“ als Quelle jenseits rein materieller Berechnungen.",
+      "Erinnert daran, dass Fülle und Mangel in weiser Ordnung stehen.",
+      "Fördert Dankbarkeit und Unabhängigkeit von äußerem Druck."
+    ],
+    "dua_fit": "Für Segen, Auskommen, Verantwortung und gesunde Haltung bei „Der Nährende / Erhaltende“.",
+    "dua_example": "Ya Al-Muqit, handle mit mir in deiner Eigenschaft als „Der Nährende / Erhaltende“ und führe mich zum Guten."
+  },
+  {
+    "id": 40,
+    "arabic": "الْحَسِيبُ",
+    "translit": "Al-Hasib",
+    "meaning": "Der Abrechnende",
+    "category": "Wandel & Prüfung",
+    "bullets": [
+      "Beschreibt „Der Abrechnende“ als dynamisches Wirken in Zeit und Entwicklung.",
+      "Zeigt, dass Zustände veränderbar sind und nichts dauerhaft festgefroren ist.",
+      "Lädt zu Reflexion und bewusster Haltung ein."
+    ],
+    "dua_fit": "Für Wendepunkte, innere Neuausrichtung und Begleitung bei „Der Abrechnende“.",
+    "dua_example": "Ya Al-Hasib, handle mit mir in deiner Eigenschaft als „Der Abrechnende“ und führe mich zum Guten."
+  },
+  {
+    "id": 41,
+    "arabic": "الْجَلِيلُ",
+    "translit": "Al-Jalil",
+    "meaning": "Der Majestätische",
+    "category": "Erhabenheit & Größe",
+    "bullets": [
+      "Lenkt den Blick auf „Der Majestätische“ als unantastbare Souveränität.",
+      "Setzt menschliche Grenzen und Konflikte in einen größeren Rahmen.",
+      "Verbindet Ehrfurcht mit innerer Ruhe."
+    ],
+    "dua_fit": "Für Stärke, Standhaftigkeit, Gerechtigkeit und Vertrauen auf „Der Majestätische“.",
+    "dua_example": "Ya Al-Jalil, handle mit mir in deiner Eigenschaft als „Der Majestätische“ und führe mich zum Guten."
+  },
+  {
+    "id": 42,
+    "arabic": "الْكَرِيمُ",
+    "translit": "Al-Karim",
+    "meaning": "Der Großzügige / Edle",
+    "category": "Erhabenheit & Größe",
+    "bullets": [
+      "Lenkt den Blick auf „Der Großzügige / Edle“ als unantastbare Souveränität.",
+      "Setzt menschliche Grenzen und Konflikte in einen größeren Rahmen.",
+      "Verbindet Ehrfurcht mit innerer Ruhe."
+    ],
+    "dua_fit": "Für Stärke, Standhaftigkeit, Gerechtigkeit und Vertrauen auf „Der Großzügige / Edle“.",
+    "dua_example": "Ya Al-Karim, handle mit mir in deiner Eigenschaft als „Der Großzügige / Edle“ und führe mich zum Guten."
+  },
+  {
+    "id": 43,
+    "arabic": "الرَّقِيبُ",
+    "translit": "Ar-Raqib",
+    "meaning": "Der Wachsame",
+    "category": "Barmherzigkeit & Vergebung",
+    "bullets": [
+      "Vertieft den Aspekt „Der Wachsame“ als bleibende Eigenschaft göttlicher Zuwendung.",
+      "Verbindet innere Nähe mit Schutz vor Überforderung und Verzweiflung.",
+      "Hilft, eigene Maßstäbe im Umgang mit Mitmenschen zu klären."
+    ],
+    "dua_fit": "Für inneren Halt, Vergebung, Schutz und barmherzige Wendungen bei Themen rund um „Der Wachsame“.",
+    "dua_example": "Ya Ar-Raqib, handle mit mir in deiner Eigenschaft als „Der Wachsame“ und führe mich zum Guten."
+  },
+  {
+    "id": 44,
+    "arabic": "الْمُجِيبُ",
+    "translit": "Al-Mujib",
+    "meaning": "Der Erhörende",
+    "category": "Gebet & Nähe",
+    "bullets": [
+      "Hört jedes Flüstern und antwortet auf Bittgebete – direkt, zeitnah oder auf weisere Art.",
+      "Macht das Dua selbst zu einem Akt der Verbindung, selbst wenn die Antwort reift.",
+      "Erinnert daran, dass kein ehrliches Rufen verloren geht."
+    ],
+    "dua_fit": "In dringenden Bitten, in der Nacht, nach dem Gebet oder wenn man lange auf Erhörung wartet.",
+    "dua_example": "Ya Mujib, höre mein Rufen und antworte mir mit dem, was für meine Seele und mein Leben gut ist."
+  },
+  {
+    "id": 45,
+    "arabic": "الْوَاسِعُ",
+    "translit": "Al-Wasi'",
+    "meaning": "Der Allumfassende",
+    "category": "Wandel & Prüfung",
+    "bullets": [
+      "Beschreibt „Der Allumfassende“ als dynamisches Wirken in Zeit und Entwicklung.",
+      "Zeigt, dass Zustände veränderbar sind und nichts dauerhaft festgefroren ist.",
+      "Lädt zu Reflexion und bewusster Haltung ein."
+    ],
+    "dua_fit": "Für Wendepunkte, innere Neuausrichtung und Begleitung bei „Der Allumfassende“.",
+    "dua_example": "Ya Al-Wasi', handle mit mir in deiner Eigenschaft als „Der Allumfassende“ und führe mich zum Guten."
+  },
+  {
+    "id": 46,
+    "arabic": "الْحَكِيمُ",
+    "translit": "Al-Hakim",
+    "meaning": "Der Allweise",
+    "category": "Führung & Klarheit",
+    "bullets": [
+      "Steht für „Der Allweise“ ohne blinde Flecken oder Selbsttäuschung.",
+      "Hilft, Schein und Sein im Alltag sauber zu unterscheiden.",
+      "Stärkt Vertrauen, wenn Zusammenhänge noch nicht sichtbar sind."
+    ],
+    "dua_fit": "Für Klarheit, Erkenntnis, gute Entscheidungen und Orientierung im Sinne von „Der Allweise“.",
+    "dua_example": "Ya Al-Hakim, handle mit mir in deiner Eigenschaft als „Der Allweise“ und führe mich zum Guten."
+  },
+  {
+    "id": 47,
+    "arabic": "الْوَدُودُ",
+    "translit": "Al-Wadud",
+    "meaning": "Der Liebevolle",
+    "category": "Barmherzigkeit & Vergebung",
+    "bullets": [
+      "Vertieft den Aspekt „Der Liebevolle“ als bleibende Eigenschaft göttlicher Zuwendung.",
+      "Verbindet innere Nähe mit Schutz vor Überforderung und Verzweiflung.",
+      "Hilft, eigene Maßstäbe im Umgang mit Mitmenschen zu klären."
+    ],
+    "dua_fit": "Für inneren Halt, Vergebung, Schutz und barmherzige Wendungen bei Themen rund um „Der Liebevolle“.",
+    "dua_example": "Ya Al-Wadud, handle mit mir in deiner Eigenschaft als „Der Liebevolle“ und führe mich zum Guten."
+  },
+  {
+    "id": 48,
+    "arabic": "الْمَجِيدُ",
+    "translit": "Al-Majid",
+    "meaning": "Der Ruhmreiche",
+    "category": "Versorgung & Segen",
+    "bullets": [
+      "Betont „Der Ruhmreiche“ als Quelle jenseits rein materieller Berechnungen.",
+      "Erinnert daran, dass Fülle und Mangel in weiser Ordnung stehen.",
+      "Fördert Dankbarkeit und Unabhängigkeit von äußerem Druck."
+    ],
+    "dua_fit": "Für Segen, Auskommen, Verantwortung und gesunde Haltung bei „Der Ruhmreiche“.",
+    "dua_example": "Ya Al-Majid, handle mit mir in deiner Eigenschaft als „Der Ruhmreiche“ und führe mich zum Guten."
+  },
+  {
+    "id": 49,
+    "arabic": "الْبَاعِثُ",
+    "translit": "Al-Ba'ith",
+    "meaning": "Der Wiedererweckende",
+    "category": "Wandel & Prüfung",
+    "bullets": [
+      "Beschreibt „Der Wiedererweckende“ als dynamisches Wirken in Zeit und Entwicklung.",
+      "Zeigt, dass Zustände veränderbar sind und nichts dauerhaft festgefroren ist.",
+      "Lädt zu Reflexion und bewusster Haltung ein."
+    ],
+    "dua_fit": "Für Wendepunkte, innere Neuausrichtung und Begleitung bei „Der Wiedererweckende“.",
+    "dua_example": "Ya Al-Ba'ith, handle mit mir in deiner Eigenschaft als „Der Wiedererweckende“ und führe mich zum Guten."
+  },
+  {
+    "id": 50,
+    "arabic": "الشَّهِيدُ",
+    "translit": "Ash-Shahid",
+    "meaning": "Der Zeuge",
+    "category": "Wandel & Prüfung",
+    "bullets": [
+      "Beschreibt „Der Zeuge“ als dynamisches Wirken in Zeit und Entwicklung.",
+      "Zeigt, dass Zustände veränderbar sind und nichts dauerhaft festgefroren ist.",
+      "Lädt zu Reflexion und bewusster Haltung ein."
+    ],
+    "dua_fit": "Für Wendepunkte, innere Neuausrichtung und Begleitung bei „Der Zeuge“.",
+    "dua_example": "Ya Ash-Shahid, handle mit mir in deiner Eigenschaft als „Der Zeuge“ und führe mich zum Guten."
+  },
+  {
+    "id": 51,
+    "arabic": "الْحَقُّ",
+    "translit": "Al-Haqq",
+    "meaning": "Die Wahrheit",
+    "category": "Führung & Klarheit",
+    "bullets": [
+      "Steht für „Die Wahrheit“ ohne blinde Flecken oder Selbsttäuschung.",
+      "Hilft, Schein und Sein im Alltag sauber zu unterscheiden.",
+      "Stärkt Vertrauen, wenn Zusammenhänge noch nicht sichtbar sind."
+    ],
+    "dua_fit": "Für Klarheit, Erkenntnis, gute Entscheidungen und Orientierung im Sinne von „Die Wahrheit“.",
+    "dua_example": "Ya Al-Haqq, handle mit mir in deiner Eigenschaft als „Die Wahrheit“ und führe mich zum Guten."
+  },
+  {
+    "id": 52,
+    "arabic": "الْوَكِيلُ",
+    "translit": "Al-Wakil",
+    "meaning": "Der Vertrauenswürdige / Sachwalter",
+    "category": "Wandel & Prüfung",
+    "bullets": [
+      "Beschreibt „Der Vertrauenswürdige / Sachwalter“ als dynamisches Wirken in Zeit und Entwicklung.",
+      "Zeigt, dass Zustände veränderbar sind und nichts dauerhaft festgefroren ist.",
+      "Lädt zu Reflexion und bewusster Haltung ein."
+    ],
+    "dua_fit": "Für Wendepunkte, innere Neuausrichtung und Begleitung bei „Der Vertrauenswürdige / Sachwalter“.",
+    "dua_example": "Ya Al-Wakil, handle mit mir in deiner Eigenschaft als „Der Vertrauenswürdige / Sachwalter“ und führe mich zum Guten."
+  },
+  {
+    "id": 53,
+    "arabic": "الْقَوِيُّ",
+    "translit": "Al-Qawiyy",
+    "meaning": "Der Starke",
+    "category": "Erhabenheit & Größe",
+    "bullets": [
+      "Lenkt den Blick auf „Der Starke“ als unantastbare Souveränität.",
+      "Setzt menschliche Grenzen und Konflikte in einen größeren Rahmen.",
+      "Verbindet Ehrfurcht mit innerer Ruhe."
+    ],
+    "dua_fit": "Für Stärke, Standhaftigkeit, Gerechtigkeit und Vertrauen auf „Der Starke“.",
+    "dua_example": "Ya Al-Qawiyy, handle mit mir in deiner Eigenschaft als „Der Starke“ und führe mich zum Guten."
+  },
+  {
+    "id": 54,
+    "arabic": "الْمَتِينُ",
+    "translit": "Al-Matin",
+    "meaning": "Der Standhafte / Feste",
+    "category": "Wandel & Prüfung",
+    "bullets": [
+      "Beschreibt „Der Standhafte / Feste“ als dynamisches Wirken in Zeit und Entwicklung.",
+      "Zeigt, dass Zustände veränderbar sind und nichts dauerhaft festgefroren ist.",
+      "Lädt zu Reflexion und bewusster Haltung ein."
+    ],
+    "dua_fit": "Für Wendepunkte, innere Neuausrichtung und Begleitung bei „Der Standhafte / Feste“.",
+    "dua_example": "Ya Al-Matin, handle mit mir in deiner Eigenschaft als „Der Standhafte / Feste“ und führe mich zum Guten."
+  },
+  {
+    "id": 55,
+    "arabic": "الْوَلِيُّ",
+    "translit": "Al-Waliyy",
+    "meaning": "Der Schutzherr / Freund",
+    "category": "Barmherzigkeit & Vergebung",
+    "bullets": [
+      "Vertieft den Aspekt „Der Schutzherr / Freund“ als bleibende Eigenschaft göttlicher Zuwendung.",
+      "Verbindet innere Nähe mit Schutz vor Überforderung und Verzweiflung.",
+      "Hilft, eigene Maßstäbe im Umgang mit Mitmenschen zu klären."
+    ],
+    "dua_fit": "Für inneren Halt, Vergebung, Schutz und barmherzige Wendungen bei Themen rund um „Der Schutzherr / Freund“.",
+    "dua_example": "Ya Al-Waliyy, handle mit mir in deiner Eigenschaft als „Der Schutzherr / Freund“ und führe mich zum Guten."
+  },
+  {
+    "id": 56,
+    "arabic": "الْحَمِيدُ",
+    "translit": "Al-Hamid",
+    "meaning": "Der Lobenswürdige",
+    "category": "Wandel & Prüfung",
+    "bullets": [
+      "Beschreibt „Der Lobenswürdige“ als dynamisches Wirken in Zeit und Entwicklung.",
+      "Zeigt, dass Zustände veränderbar sind und nichts dauerhaft festgefroren ist.",
+      "Lädt zu Reflexion und bewusster Haltung ein."
+    ],
+    "dua_fit": "Für Wendepunkte, innere Neuausrichtung und Begleitung bei „Der Lobenswürdige“.",
+    "dua_example": "Ya Al-Hamid, handle mit mir in deiner Eigenschaft als „Der Lobenswürdige“ und führe mich zum Guten."
+  },
+  {
+    "id": 57,
+    "arabic": "الْمُحْصِي",
+    "translit": "Al-Muhsi",
+    "meaning": "Der Zählende / Erfassende",
+    "category": "Führung & Klarheit",
+    "bullets": [
+      "Steht für „Der Zählende / Erfassende“ ohne blinde Flecken oder Selbsttäuschung.",
+      "Hilft, Schein und Sein im Alltag sauber zu unterscheiden.",
+      "Stärkt Vertrauen, wenn Zusammenhänge noch nicht sichtbar sind."
+    ],
+    "dua_fit": "Für Klarheit, Erkenntnis, gute Entscheidungen und Orientierung im Sinne von „Der Zählende / Erfassende“.",
+    "dua_example": "Ya Al-Muhsi, handle mit mir in deiner Eigenschaft als „Der Zählende / Erfassende“ und führe mich zum Guten."
+  },
+  {
+    "id": 58,
+    "arabic": "الْمُبْدِئُ",
+    "translit": "Al-Mubdi'",
+    "meaning": "Der Beginnende / Urheber",
+    "category": "Wandel & Prüfung",
+    "bullets": [
+      "Beschreibt „Der Beginnende / Urheber“ als dynamisches Wirken in Zeit und Entwicklung.",
+      "Zeigt, dass Zustände veränderbar sind und nichts dauerhaft festgefroren ist.",
+      "Lädt zu Reflexion und bewusster Haltung ein."
+    ],
+    "dua_fit": "Für Wendepunkte, innere Neuausrichtung und Begleitung bei „Der Beginnende / Urheber“.",
+    "dua_example": "Ya Al-Mubdi', handle mit mir in deiner Eigenschaft als „Der Beginnende / Urheber“ und führe mich zum Guten."
+  },
+  {
+    "id": 59,
+    "arabic": "الْمُعِيدُ",
+    "translit": "Al-Mu'id",
+    "meaning": "Der Wiederherstellende",
+    "category": "Erhabenheit & Größe",
+    "bullets": [
+      "Lenkt den Blick auf „Der Wiederherstellende“ als unantastbare Souveränität.",
+      "Setzt menschliche Grenzen und Konflikte in einen größeren Rahmen.",
+      "Verbindet Ehrfurcht mit innerer Ruhe."
+    ],
+    "dua_fit": "Für Stärke, Standhaftigkeit, Gerechtigkeit und Vertrauen auf „Der Wiederherstellende“.",
+    "dua_example": "Ya Al-Mu'id, handle mit mir in deiner Eigenschaft als „Der Wiederherstellende“ und führe mich zum Guten."
+  },
+  {
+    "id": 60,
+    "arabic": "الْمُحْيِي",
+    "translit": "Al-Muhyi",
+    "meaning": "Der Lebensspendende",
+    "category": "Wandel & Prüfung",
+    "bullets": [
+      "Beschreibt „Der Lebensspendende“ als dynamisches Wirken in Zeit und Entwicklung.",
+      "Zeigt, dass Zustände veränderbar sind und nichts dauerhaft festgefroren ist.",
+      "Lädt zu Reflexion und bewusster Haltung ein."
+    ],
+    "dua_fit": "Für Wendepunkte, innere Neuausrichtung und Begleitung bei „Der Lebensspendende“.",
+    "dua_example": "Ya Al-Muhyi, handle mit mir in deiner Eigenschaft als „Der Lebensspendende“ und führe mich zum Guten."
+  },
+  {
+    "id": 61,
+    "arabic": "الْمُمِيتُ",
+    "translit": "Al-Mumit",
+    "meaning": "Der Sterbenlassende",
+    "category": "Versorgung & Segen",
+    "bullets": [
+      "Betont „Der Sterbenlassende“ als Quelle jenseits rein materieller Berechnungen.",
+      "Erinnert daran, dass Fülle und Mangel in weiser Ordnung stehen.",
+      "Fördert Dankbarkeit und Unabhängigkeit von äußerem Druck."
+    ],
+    "dua_fit": "Für Segen, Auskommen, Verantwortung und gesunde Haltung bei „Der Sterbenlassende“.",
+    "dua_example": "Ya Al-Mumit, handle mit mir in deiner Eigenschaft als „Der Sterbenlassende“ und führe mich zum Guten."
+  },
+  {
+    "id": 62,
+    "arabic": "الْحَيُّ",
+    "translit": "Al-Hayy",
+    "meaning": "Der Lebendige",
+    "category": "Erhabenheit & Größe",
+    "bullets": [
+      "Lenkt den Blick auf „Der Lebendige“ als unantastbare Souveränität.",
+      "Setzt menschliche Grenzen und Konflikte in einen größeren Rahmen.",
+      "Verbindet Ehrfurcht mit innerer Ruhe."
+    ],
+    "dua_fit": "Für Stärke, Standhaftigkeit, Gerechtigkeit und Vertrauen auf „Der Lebendige“.",
+    "dua_example": "Ya Al-Hayy, handle mit mir in deiner Eigenschaft als „Der Lebendige“ und führe mich zum Guten."
+  },
+  {
+    "id": 63,
+    "arabic": "الْقَيُّومُ",
+    "translit": "Al-Qayyum",
+    "meaning": "Der Beständige",
+    "category": "Erhabenheit & Größe",
+    "bullets": [
+      "Lenkt den Blick auf „Der Beständige“ als unantastbare Souveränität.",
+      "Setzt menschliche Grenzen und Konflikte in einen größeren Rahmen.",
+      "Verbindet Ehrfurcht mit innerer Ruhe."
+    ],
+    "dua_fit": "Für Stärke, Standhaftigkeit, Gerechtigkeit und Vertrauen auf „Der Beständige“.",
+    "dua_example": "Ya Al-Qayyum, handle mit mir in deiner Eigenschaft als „Der Beständige“ und führe mich zum Guten."
+  },
+  {
+    "id": 64,
+    "arabic": "الْوَاجِدُ",
+    "translit": "Al-Wajid",
+    "meaning": "Der Findende / Vollkommene",
+    "category": "Wandel & Prüfung",
+    "bullets": [
+      "Beschreibt „Der Findende / Vollkommene“ als dynamisches Wirken in Zeit und Entwicklung.",
+      "Zeigt, dass Zustände veränderbar sind und nichts dauerhaft festgefroren ist.",
+      "Lädt zu Reflexion und bewusster Haltung ein."
+    ],
+    "dua_fit": "Für Wendepunkte, innere Neuausrichtung und Begleitung bei „Der Findende / Vollkommene“.",
+    "dua_example": "Ya Al-Wajid, handle mit mir in deiner Eigenschaft als „Der Findende / Vollkommene“ und führe mich zum Guten."
+  },
+  {
+    "id": 65,
+    "arabic": "الْمَاجِدُ",
+    "translit": "Al-Majid",
+    "meaning": "Der Edle / Herrliche",
+    "category": "Wandel & Prüfung",
+    "bullets": [
+      "Beschreibt „Der Edle / Herrliche“ als dynamisches Wirken in Zeit und Entwicklung.",
+      "Zeigt, dass Zustände veränderbar sind und nichts dauerhaft festgefroren ist.",
+      "Lädt zu Reflexion und bewusster Haltung ein."
+    ],
+    "dua_fit": "Für Wendepunkte, innere Neuausrichtung und Begleitung bei „Der Edle / Herrliche“.",
+    "dua_example": "Ya Al-Majid, handle mit mir in deiner Eigenschaft als „Der Edle / Herrliche“ und führe mich zum Guten."
+  },
+  {
+    "id": 66,
+    "arabic": "الْوَاحِدُ",
+    "translit": "Al-Wahid",
+    "meaning": "Der Eine",
+    "category": "Wandel & Prüfung",
+    "bullets": [
+      "Beschreibt „Der Eine“ als dynamisches Wirken in Zeit und Entwicklung.",
+      "Zeigt, dass Zustände veränderbar sind und nichts dauerhaft festgefroren ist.",
+      "Lädt zu Reflexion und bewusster Haltung ein."
+    ],
+    "dua_fit": "Für Wendepunkte, innere Neuausrichtung und Begleitung bei „Der Eine“.",
+    "dua_example": "Ya Al-Wahid, handle mit mir in deiner Eigenschaft als „Der Eine“ und führe mich zum Guten."
+  },
+  {
+    "id": 67,
+    "arabic": "الْأَحَدُ",
+    "translit": "Al-Ahad",
+    "meaning": "Der Einzige",
+    "category": "Erhabenheit & Größe",
+    "bullets": [
+      "Lenkt den Blick auf „Der Einzige“ als unantastbare Souveränität.",
+      "Setzt menschliche Grenzen und Konflikte in einen größeren Rahmen.",
+      "Verbindet Ehrfurcht mit innerer Ruhe."
+    ],
+    "dua_fit": "Für Stärke, Standhaftigkeit, Gerechtigkeit und Vertrauen auf „Der Einzige“.",
+    "dua_example": "Ya Al-Ahad, handle mit mir in deiner Eigenschaft als „Der Einzige“ und führe mich zum Guten."
+  },
+  {
+    "id": 68,
+    "arabic": "الصَّمَدُ",
+    "translit": "As-Samad",
+    "meaning": "Der Absolute / Unabhängige",
+    "category": "Wandel & Prüfung",
+    "bullets": [
+      "Beschreibt „Der Absolute / Unabhängige“ als dynamisches Wirken in Zeit und Entwicklung.",
+      "Zeigt, dass Zustände veränderbar sind und nichts dauerhaft festgefroren ist.",
+      "Lädt zu Reflexion und bewusster Haltung ein."
+    ],
+    "dua_fit": "Für Wendepunkte, innere Neuausrichtung und Begleitung bei „Der Absolute / Unabhängige“.",
+    "dua_example": "Ya As-Samad, handle mit mir in deiner Eigenschaft als „Der Absolute / Unabhängige“ und führe mich zum Guten."
+  },
+  {
+    "id": 69,
+    "arabic": "الْقَادِرُ",
+    "translit": "Al-Qadir",
+    "meaning": "Der Mächtige",
+    "category": "Erhabenheit & Größe",
+    "bullets": [
+      "Lenkt den Blick auf „Der Mächtige“ als unantastbare Souveränität.",
+      "Setzt menschliche Grenzen und Konflikte in einen größeren Rahmen.",
+      "Verbindet Ehrfurcht mit innerer Ruhe."
+    ],
+    "dua_fit": "Für Stärke, Standhaftigkeit, Gerechtigkeit und Vertrauen auf „Der Mächtige“.",
+    "dua_example": "Ya Al-Qadir, handle mit mir in deiner Eigenschaft als „Der Mächtige“ und führe mich zum Guten."
+  },
+  {
+    "id": 70,
+    "arabic": "الْمُقْتَدِرُ",
+    "translit": "Al-Muqtadir",
+    "meaning": "Der Allvermögende",
+    "category": "Wandel & Prüfung",
+    "bullets": [
+      "Beschreibt „Der Allvermögende“ als dynamisches Wirken in Zeit und Entwicklung.",
+      "Zeigt, dass Zustände veränderbar sind und nichts dauerhaft festgefroren ist.",
+      "Lädt zu Reflexion und bewusster Haltung ein."
+    ],
+    "dua_fit": "Für Wendepunkte, innere Neuausrichtung und Begleitung bei „Der Allvermögende“.",
+    "dua_example": "Ya Al-Muqtadir, handle mit mir in deiner Eigenschaft als „Der Allvermögende“ und führe mich zum Guten."
+  },
+  {
+    "id": 71,
+    "arabic": "الْمُقَدِّمُ",
+    "translit": "Al-Muqaddim",
+    "meaning": "Der Voranstellende",
+    "category": "Wandel & Prüfung",
+    "bullets": [
+      "Beschreibt „Der Voranstellende“ als dynamisches Wirken in Zeit und Entwicklung.",
+      "Zeigt, dass Zustände veränderbar sind und nichts dauerhaft festgefroren ist.",
+      "Lädt zu Reflexion und bewusster Haltung ein."
+    ],
+    "dua_fit": "Für Wendepunkte, innere Neuausrichtung und Begleitung bei „Der Voranstellende“.",
+    "dua_example": "Ya Al-Muqaddim, handle mit mir in deiner Eigenschaft als „Der Voranstellende“ und führe mich zum Guten."
+  },
+  {
+    "id": 72,
+    "arabic": "الْمُؤَخِّرُ",
+    "translit": "Al-Mu'akhkhir",
+    "meaning": "Der Zurückstellende",
+    "category": "Wandel & Prüfung",
+    "bullets": [
+      "Beschreibt „Der Zurückstellende“ als dynamisches Wirken in Zeit und Entwicklung.",
+      "Zeigt, dass Zustände veränderbar sind und nichts dauerhaft festgefroren ist.",
+      "Lädt zu Reflexion und bewusster Haltung ein."
+    ],
+    "dua_fit": "Für Wendepunkte, innere Neuausrichtung und Begleitung bei „Der Zurückstellende“.",
+    "dua_example": "Ya Al-Mu'akhkhir, handle mit mir in deiner Eigenschaft als „Der Zurückstellende“ und führe mich zum Guten."
+  },
+  {
+    "id": 73,
+    "arabic": "الْأَوَّلُ",
+    "translit": "Al-Awwal",
+    "meaning": "Der Erste",
+    "category": "Erhabenheit & Größe",
+    "bullets": [
+      "Lenkt den Blick auf „Der Erste“ als unantastbare Souveränität.",
+      "Setzt menschliche Grenzen und Konflikte in einen größeren Rahmen.",
+      "Verbindet Ehrfurcht mit innerer Ruhe."
+    ],
+    "dua_fit": "Für Stärke, Standhaftigkeit, Gerechtigkeit und Vertrauen auf „Der Erste“.",
+    "dua_example": "Ya Al-Awwal, handle mit mir in deiner Eigenschaft als „Der Erste“ und führe mich zum Guten."
+  },
+  {
+    "id": 74,
+    "arabic": "الْآخِرُ",
+    "translit": "Al-Akhir",
+    "meaning": "Der Letzte",
+    "category": "Erhabenheit & Größe",
+    "bullets": [
+      "Lenkt den Blick auf „Der Letzte“ als unantastbare Souveränität.",
+      "Setzt menschliche Grenzen und Konflikte in einen größeren Rahmen.",
+      "Verbindet Ehrfurcht mit innerer Ruhe."
+    ],
+    "dua_fit": "Für Stärke, Standhaftigkeit, Gerechtigkeit und Vertrauen auf „Der Letzte“.",
+    "dua_example": "Ya Al-Akhir, handle mit mir in deiner Eigenschaft als „Der Letzte“ und führe mich zum Guten."
+  },
+  {
+    "id": 75,
+    "arabic": "الظَّاهِرُ",
+    "translit": "Az-Zahir",
+    "meaning": "Der Offenkundige",
+    "category": "Führung & Klarheit",
+    "bullets": [
+      "Steht für „Der Offenkundige“ ohne blinde Flecken oder Selbsttäuschung.",
+      "Hilft, Schein und Sein im Alltag sauber zu unterscheiden.",
+      "Stärkt Vertrauen, wenn Zusammenhänge noch nicht sichtbar sind."
+    ],
+    "dua_fit": "Für Klarheit, Erkenntnis, gute Entscheidungen und Orientierung im Sinne von „Der Offenkundige“.",
+    "dua_example": "Ya Az-Zahir, handle mit mir in deiner Eigenschaft als „Der Offenkundige“ und führe mich zum Guten."
+  },
+  {
+    "id": 76,
+    "arabic": "الْبَاطِنُ",
+    "translit": "Al-Batin",
+    "meaning": "Der Verborgene",
+    "category": "Führung & Klarheit",
+    "bullets": [
+      "Steht für „Der Verborgene“ ohne blinde Flecken oder Selbsttäuschung.",
+      "Hilft, Schein und Sein im Alltag sauber zu unterscheiden.",
+      "Stärkt Vertrauen, wenn Zusammenhänge noch nicht sichtbar sind."
+    ],
+    "dua_fit": "Für Klarheit, Erkenntnis, gute Entscheidungen und Orientierung im Sinne von „Der Verborgene“.",
+    "dua_example": "Ya Al-Batin, handle mit mir in deiner Eigenschaft als „Der Verborgene“ und führe mich zum Guten."
+  },
+  {
+    "id": 77,
+    "arabic": "الْوَالِي",
+    "translit": "Al-Wali",
+    "meaning": "Der Herrschende / Regierende",
+    "category": "Wandel & Prüfung",
+    "bullets": [
+      "Beschreibt „Der Herrschende / Regierende“ als dynamisches Wirken in Zeit und Entwicklung.",
+      "Zeigt, dass Zustände veränderbar sind und nichts dauerhaft festgefroren ist.",
+      "Lädt zu Reflexion und bewusster Haltung ein."
+    ],
+    "dua_fit": "Für Wendepunkte, innere Neuausrichtung und Begleitung bei „Der Herrschende / Regierende“.",
+    "dua_example": "Ya Al-Wali, handle mit mir in deiner Eigenschaft als „Der Herrschende / Regierende“ und führe mich zum Guten."
+  },
+  {
+    "id": 78,
+    "arabic": "الْمُتَعَالِي",
+    "translit": "Al-Muta'ali",
+    "meaning": "Der Hocherhabene",
+    "category": "Erhabenheit & Größe",
+    "bullets": [
+      "Steht weit über jeder Vorstellung, jedem Vergleich und jeder menschlichen Begrenzung.",
+      "Erinnert daran, dass weltliche Macht, Status und Probleme relativ sind.",
+      "Schafft Ehrfurcht, die den Blick weitet statt einengt."
+    ],
+    "dua_fit": "Wenn Probleme riesig wirken, bei Ungerechtigkeit durch Mächtige und zum Aufbau von Tawakkul.",
+    "dua_example": "Ya Muta'ali, erhebe mein Herz über Kleinmut und Angst und lass mich deine Größe erkennen."
+  },
+  {
+    "id": 79,
+    "arabic": "الْبَرُّ",
+    "translit": "Al-Barr",
+    "meaning": "Der Gütige / Wohltätige",
+    "category": "Barmherzigkeit & Vergebung",
+    "bullets": [
+      "Vertieft den Aspekt „Der Gütige / Wohltätige“ als bleibende Eigenschaft göttlicher Zuwendung.",
+      "Verbindet innere Nähe mit Schutz vor Überforderung und Verzweiflung.",
+      "Hilft, eigene Maßstäbe im Umgang mit Mitmenschen zu klären."
+    ],
+    "dua_fit": "Für inneren Halt, Vergebung, Schutz und barmherzige Wendungen bei Themen rund um „Der Gütige / Wohltätige“.",
+    "dua_example": "Ya Al-Barr, handle mit mir in deiner Eigenschaft als „Der Gütige / Wohltätige“ und führe mich zum Guten."
+  },
+  {
+    "id": 80,
+    "arabic": "التَّوَّابُ",
+    "translit": "At-Tawwab",
+    "meaning": "Der Reue Annehmende",
+    "category": "Barmherzigkeit & Vergebung",
+    "bullets": [
+      "Vertieft den Aspekt „Der Reue Annehmende“ als bleibende Eigenschaft göttlicher Zuwendung.",
+      "Verbindet innere Nähe mit Schutz vor Überforderung und Verzweiflung.",
+      "Hilft, eigene Maßstäbe im Umgang mit Mitmenschen zu klären."
+    ],
+    "dua_fit": "Für inneren Halt, Vergebung, Schutz und barmherzige Wendungen bei Themen rund um „Der Reue Annehmende“.",
+    "dua_example": "Ya At-Tawwab, handle mit mir in deiner Eigenschaft als „Der Reue Annehmende“ und führe mich zum Guten."
+  },
+  {
+    "id": 81,
+    "arabic": "الْمُنْتَقِمُ",
+    "translit": "Al-Muntaqim",
+    "meaning": "Der Vergeltende",
+    "category": "Wandel & Prüfung",
+    "bullets": [
+      "Beschreibt „Der Vergeltende“ als dynamisches Wirken in Zeit und Entwicklung.",
+      "Zeigt, dass Zustände veränderbar sind und nichts dauerhaft festgefroren ist.",
+      "Lädt zu Reflexion und bewusster Haltung ein."
+    ],
+    "dua_fit": "Für Wendepunkte, innere Neuausrichtung und Begleitung bei „Der Vergeltende“.",
+    "dua_example": "Ya Al-Muntaqim, handle mit mir in deiner Eigenschaft als „Der Vergeltende“ und führe mich zum Guten."
+  },
+  {
+    "id": 82,
+    "arabic": "الْعَفُوُّ",
+    "translit": "Al-Afuww",
+    "meaning": "Der Verzeihende / Nachsichtige",
+    "category": "Barmherzigkeit & Vergebung",
+    "bullets": [
+      "Löscht Schuld so gründlich, dass keine Spur oder Vorwurf bleibt.",
+      "Geht noch über bloßes Nachsehen hinaus, weil es die Tat aus dem Register tilgt.",
+      "Besonders verbunden mit Nächten der Gnade und innerer Erleichterung."
+    ],
+    "dua_fit": "Für vollständiges Loslassen alter Schuld, inneren Frieden und Vergebung gegenüber anderen.",
+    "dua_example": "Ya Afuww, du liebst das Verzeihen – so lösche meine Fehler und gib meinem Herzen Ruhe."
+  },
+  {
+    "id": 83,
+    "arabic": "الرَّءُوفُ",
+    "translit": "Ar-Ra'uf",
+    "meaning": "Der Mitleidige / Sanftmütige",
+    "category": "Barmherzigkeit & Vergebung",
+    "bullets": [
+      "Vertieft den Aspekt „Der Mitleidige / Sanftmütige“ als bleibende Eigenschaft göttlicher Zuwendung.",
+      "Verbindet innere Nähe mit Schutz vor Überforderung und Verzweiflung.",
+      "Hilft, eigene Maßstäbe im Umgang mit Mitmenschen zu klären."
+    ],
+    "dua_fit": "Für inneren Halt, Vergebung, Schutz und barmherzige Wendungen bei Themen rund um „Der Mitleidige / Sanftmütige“.",
+    "dua_example": "Ya Ar-Ra'uf, handle mit mir in deiner Eigenschaft als „Der Mitleidige / Sanftmütige“ und führe mich zum Guten."
+  },
+  {
+    "id": 84,
+    "arabic": "مَالِكُ الْمُلْكِ",
+    "translit": "Malik-ul-Mulk",
+    "meaning": "Der Besitzer der Herrschaft",
+    "category": "Versorgung & Segen",
+    "bullets": [
+      "Betont „Der Besitzer der Herrschaft“ als Quelle jenseits rein materieller Berechnungen.",
+      "Erinnert daran, dass Fülle und Mangel in weiser Ordnung stehen.",
+      "Fördert Dankbarkeit und Unabhängigkeit von äußerem Druck."
+    ],
+    "dua_fit": "Für Segen, Auskommen, Verantwortung und gesunde Haltung bei „Der Besitzer der Herrschaft“.",
+    "dua_example": "Ya Malik-ul-Mulk, handle mit mir in deiner Eigenschaft als „Der Besitzer der Herrschaft“ und führe mich zum Guten."
+  },
+  {
+    "id": 85,
+    "arabic": "ذُو الْجَلَالِ وَالْإِكْرَامِ",
+    "translit": "Dhul-Jalali wal-Ikram",
+    "meaning": "Der Herr der Majestät und Großmut",
+    "category": "Erhabenheit & Größe",
+    "bullets": [
+      "Lenkt den Blick auf „Der Herr der Majestät und Großmut“ als unantastbare Souveränität.",
+      "Setzt menschliche Grenzen und Konflikte in einen größeren Rahmen.",
+      "Verbindet Ehrfurcht mit innerer Ruhe."
+    ],
+    "dua_fit": "Für Stärke, Standhaftigkeit, Gerechtigkeit und Vertrauen auf „Der Herr der Majestät und Großmut“.",
+    "dua_example": "Ya Dhul-Jalali, handle mit mir in deiner Eigenschaft als „Der Herr der Majestät und Großmut“ und führe mich zum Guten."
+  },
+  {
+    "id": 86,
+    "arabic": "الْمُقْسِطُ",
+    "translit": "Al-Muqsit",
+    "meaning": "Der Unparteiische / Gerechte",
+    "category": "Erhabenheit & Größe",
+    "bullets": [
+      "Lenkt den Blick auf „Der Unparteiische / Gerechte“ als unantastbare Souveränität.",
+      "Setzt menschliche Grenzen und Konflikte in einen größeren Rahmen.",
+      "Verbindet Ehrfurcht mit innerer Ruhe."
+    ],
+    "dua_fit": "Für Stärke, Standhaftigkeit, Gerechtigkeit und Vertrauen auf „Der Unparteiische / Gerechte“.",
+    "dua_example": "Ya Al-Muqsit, handle mit mir in deiner Eigenschaft als „Der Unparteiische / Gerechte“ und führe mich zum Guten."
+  },
+  {
+    "id": 87,
+    "arabic": "الْجَامِعُ",
+    "translit": "Al-Jami'",
+    "meaning": "Der Versammelnde",
+    "category": "Wandel & Prüfung",
+    "bullets": [
+      "Beschreibt „Der Versammelnde“ als dynamisches Wirken in Zeit und Entwicklung.",
+      "Zeigt, dass Zustände veränderbar sind und nichts dauerhaft festgefroren ist.",
+      "Lädt zu Reflexion und bewusster Haltung ein."
+    ],
+    "dua_fit": "Für Wendepunkte, innere Neuausrichtung und Begleitung bei „Der Versammelnde“.",
+    "dua_example": "Ya Al-Jami', handle mit mir in deiner Eigenschaft als „Der Versammelnde“ und führe mich zum Guten."
+  },
+  {
+    "id": 88,
+    "arabic": "الْغَنِيُّ",
+    "translit": "Al-Ghaniyy",
+    "meaning": "Der Reiche / Unbedürftige",
+    "category": "Versorgung & Segen",
+    "bullets": [
+      "Betont „Der Reiche / Unbedürftige“ als Quelle jenseits rein materieller Berechnungen.",
+      "Erinnert daran, dass Fülle und Mangel in weiser Ordnung stehen.",
+      "Fördert Dankbarkeit und Unabhängigkeit von äußerem Druck."
+    ],
+    "dua_fit": "Für Segen, Auskommen, Verantwortung und gesunde Haltung bei „Der Reiche / Unbedürftige“.",
+    "dua_example": "Ya Al-Ghaniyy, handle mit mir in deiner Eigenschaft als „Der Reiche / Unbedürftige“ und führe mich zum Guten."
+  },
+  {
+    "id": 89,
+    "arabic": "الْمُغْنِي",
+    "translit": "Al-Mughni",
+    "meaning": "Der Bereichernde",
+    "category": "Versorgung & Segen",
+    "bullets": [
+      "Betont „Der Bereichernde“ als Quelle jenseits rein materieller Berechnungen.",
+      "Erinnert daran, dass Fülle und Mangel in weiser Ordnung stehen.",
+      "Fördert Dankbarkeit und Unabhängigkeit von äußerem Druck."
+    ],
+    "dua_fit": "Für Segen, Auskommen, Verantwortung und gesunde Haltung bei „Der Bereichernde“.",
+    "dua_example": "Ya Al-Mughni, handle mit mir in deiner Eigenschaft als „Der Bereichernde“ und führe mich zum Guten."
+  },
+  {
+    "id": 90,
+    "arabic": "الْمَانِعُ",
+    "translit": "Al-Mani'",
+    "meaning": "Der Verwehrende / Beschützende",
+    "category": "Barmherzigkeit & Vergebung",
+    "bullets": [
+      "Vertieft den Aspekt „Der Verwehrende / Beschützende“ als bleibende Eigenschaft göttlicher Zuwendung.",
+      "Verbindet innere Nähe mit Schutz vor Überforderung und Verzweiflung.",
+      "Hilft, eigene Maßstäbe im Umgang mit Mitmenschen zu klären."
+    ],
+    "dua_fit": "Für inneren Halt, Vergebung, Schutz und barmherzige Wendungen bei Themen rund um „Der Verwehrende / Beschützende“.",
+    "dua_example": "Ya Al-Mani', handle mit mir in deiner Eigenschaft als „Der Verwehrende / Beschützende“ und führe mich zum Guten."
+  },
+  {
+    "id": 91,
+    "arabic": "الضَّارُّ",
+    "translit": "Ad-Darr",
+    "meaning": "Der Schaden Zufügende",
+    "category": "Wandel & Prüfung",
+    "bullets": [
+      "Beschreibt „Der Schaden Zufügende“ als dynamisches Wirken in Zeit und Entwicklung.",
+      "Zeigt, dass Zustände veränderbar sind und nichts dauerhaft festgefroren ist.",
+      "Lädt zu Reflexion und bewusster Haltung ein."
+    ],
+    "dua_fit": "Für Wendepunkte, innere Neuausrichtung und Begleitung bei „Der Schaden Zufügende“.",
+    "dua_example": "Ya Ad-Darr, handle mit mir in deiner Eigenschaft als „Der Schaden Zufügende“ und führe mich zum Guten."
+  },
+  {
+    "id": 92,
+    "arabic": "النَّافِعُ",
+    "translit": "An-Nafi'",
+    "meaning": "Der Nutzen Bringende",
+    "category": "Versorgung & Segen",
+    "bullets": [
+      "Betont „Der Nutzen Bringende“ als Quelle jenseits rein materieller Berechnungen.",
+      "Erinnert daran, dass Fülle und Mangel in weiser Ordnung stehen.",
+      "Fördert Dankbarkeit und Unabhängigkeit von äußerem Druck."
+    ],
+    "dua_fit": "Für Segen, Auskommen, Verantwortung und gesunde Haltung bei „Der Nutzen Bringende“.",
+    "dua_example": "Ya An-Nafi', handle mit mir in deiner Eigenschaft als „Der Nutzen Bringende“ und führe mich zum Guten."
+  },
+  {
+    "id": 93,
+    "arabic": "النُّورُ",
+    "translit": "An-Nur",
+    "meaning": "Das Licht",
+    "category": "Führung & Klarheit",
+    "bullets": [
+      "Ist Quelle von Rechtleitung, Erkenntnis, Offenbarung und innerer Orientierung.",
+      "Erhellt dunkle Phasen, Zweifel und schwierige Entscheidungen.",
+      "Verwandelt Wissen in gelebte Klarheit."
+    ],
+    "dua_fit": "Bei Verwirrung, Glaubensfragen, Lernen, Gebet und der Suche nach dem richtigen Weg.",
+    "dua_example": "Ya Nur, lege Licht in mein Herz, in meine Augen, in meine Sprache und auf meinen gesamten Weg."
+  },
+  {
+    "id": 94,
+    "arabic": "الْهَادِي",
+    "translit": "Al-Hadi",
+    "meaning": "Der Rechtleitende",
+    "category": "Führung & Klarheit",
+    "bullets": [
+      "Leitet Schritt für Schritt dorthin, was wahr, heilsam und bleibend ist.",
+      "Führt nicht nur den Einzelnen, sondern auch Gemeinschaften aus der Irre.",
+      "Hilft, Zeichen im Alltag richtig zu deuten."
+    ],
+    "dua_fit": "Für Lebensentscheidungen, Istikhara-Momente, Rechtleitung für Angehörige und Beständigkeit.",
+    "dua_example": "Ya Hadi, halte meinen Kompass auf deiner Wahrheit und führe auch jene, die ich liebe."
+  },
+  {
+    "id": 95,
+    "arabic": "الْبَدِيعُ",
+    "translit": "Al-Badi'",
+    "meaning": "Der Einzigartige Schöpfer",
+    "category": "Erhabenheit & Größe",
+    "bullets": [
+      "Lenkt den Blick auf „Der Einzigartige Schöpfer“ als unantastbare Souveränität.",
+      "Setzt menschliche Grenzen und Konflikte in einen größeren Rahmen.",
+      "Verbindet Ehrfurcht mit innerer Ruhe."
+    ],
+    "dua_fit": "Für Stärke, Standhaftigkeit, Gerechtigkeit und Vertrauen auf „Der Einzigartige Schöpfer“.",
+    "dua_example": "Ya Al-Badi', handle mit mir in deiner Eigenschaft als „Der Einzigartige Schöpfer“ und führe mich zum Guten."
+  },
+  {
+    "id": 96,
+    "arabic": "الْبَاقِي",
+    "translit": "Al-Baqi",
+    "meaning": "Der Ewig Bleibende",
+    "category": "Wandel & Prüfung",
+    "bullets": [
+      "Beschreibt „Der Ewig Bleibende“ als dynamisches Wirken in Zeit und Entwicklung.",
+      "Zeigt, dass Zustände veränderbar sind und nichts dauerhaft festgefroren ist.",
+      "Lädt zu Reflexion und bewusster Haltung ein."
+    ],
+    "dua_fit": "Für Wendepunkte, innere Neuausrichtung und Begleitung bei „Der Ewig Bleibende“.",
+    "dua_example": "Ya Al-Baqi, handle mit mir in deiner Eigenschaft als „Der Ewig Bleibende“ und führe mich zum Guten."
+  },
+  {
+    "id": 97,
+    "arabic": "الْوَارِثُ",
+    "translit": "Al-Warith",
+    "meaning": "Der Erbe",
+    "category": "Versorgung & Segen",
+    "bullets": [
+      "Betont „Der Erbe“ als Quelle jenseits rein materieller Berechnungen.",
+      "Erinnert daran, dass Fülle und Mangel in weiser Ordnung stehen.",
+      "Fördert Dankbarkeit und Unabhängigkeit von äußerem Druck."
+    ],
+    "dua_fit": "Für Segen, Auskommen, Verantwortung und gesunde Haltung bei „Der Erbe“.",
+    "dua_example": "Ya Al-Warith, handle mit mir in deiner Eigenschaft als „Der Erbe“ und führe mich zum Guten."
+  },
+  {
+    "id": 98,
+    "arabic": "الرَّشِيدُ",
+    "translit": "Ar-Rashid",
+    "meaning": "Der Rechtweisende",
+    "category": "Führung & Klarheit",
+    "bullets": [
+      "Steht für „Der Rechtweisende“ ohne blinde Flecken oder Selbsttäuschung.",
+      "Hilft, Schein und Sein im Alltag sauber zu unterscheiden.",
+      "Stärkt Vertrauen, wenn Zusammenhänge noch nicht sichtbar sind."
+    ],
+    "dua_fit": "Für Klarheit, Erkenntnis, gute Entscheidungen und Orientierung im Sinne von „Der Rechtweisende“.",
+    "dua_example": "Ya Ar-Rashid, handle mit mir in deiner Eigenschaft als „Der Rechtweisende“ und führe mich zum Guten."
+  },
+  {
+    "id": 99,
+    "arabic": "الصَّبُورُ",
+    "translit": "As-Sabur",
+    "meaning": "Der Geduldige",
+    "category": "Geduld & Ausdauer",
+    "bullets": [
+      "Übereilt keine Strafe und lässt Reifung, Einsicht und Umkehr zu.",
+      "Leitet zu ruhiger Ausdauer (Sabr) ohne Verbitterung.",
+      "Steht für verlässliche Beständigkeit über lange Zeiträume."
+    ],
+    "dua_fit": "Bei Wartezeiten, langen Prüfungen, Erziehung und wenn man die Geduld zu verlieren droht.",
+    "dua_example": "Ya Sabur, schenke mir stille Ausdauer und bewahre mein Herz vor Ungeduld und Groll."
+  }
 ];
-fetch('./asma-ul-husna-99-namen.json').then(r => r.ok ? r.json() : null).then(d => { if (Array.isArray(d) && d.length === 99) { NAMES_DATA = d; renderGrid(document.getElementById('searchInput').value); renderFlashcard(); } }).catch(() => {});
+
+fetch('./asma-ul-husna-99-namen.json')
+  .then(r => r.ok ? r.json() : null)
+  .then(d => {
+    if (Array.isArray(d) && d.length === 99) {
+      NAMES_DATA = d;
+      renderGrid(document.getElementById('searchInput').value);
+      renderDeepChips();
+      renderDeepList();
+      renderDuaResults();
+      renderFlashcard();
+    }
+  })
+  .catch(() => {});
 
 let learnedIds = new Set(JSON.parse(localStorage.getItem('asma_learned') || '[]'));
 function saveProgress() { localStorage.setItem('asma_learned', JSON.stringify(Array.from(learnedIds))); updateProgressUI(); }
-function updateProgressUI() { const c = learnedIds.size; const p = Math.round((c / NAMES_DATA.length) * 100); document.getElementById('progressText').textContent = `${c} / 99 Namen gelernt (${p}%)`; document.getElementById('progressFill').style.width = `${p}%`; }
-document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => { document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active')); document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden')); btn.classList.add('active'); document.getElementById(`tab-${btn.dataset.tab}`).classList.remove('hidden'); }));
+function updateProgressUI() {
+  const c = learnedIds.size;
+  const p = Math.round((c / NAMES_DATA.length) * 100);
+  document.getElementById('progressText').textContent = `${c} / 99 Namen gelernt (${p}%)`;
+  document.getElementById('progressFill').style.width = `${p}%`;
+}
+
+document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+  btn.classList.add('active');
+  document.getElementById(`tab-${btn.dataset.tab}`).classList.remove('hidden');
+}));
+
 const namesGrid = document.getElementById('namesGrid');
 function renderGrid(filter = '') {
-  const q = filter.toLowerCase().trim(); namesGrid.innerHTML = '';
-  NAMES_DATA.filter(n => !q || String(n.id) === q || n.translit.toLowerCase().includes(q) || n.meaning.toLowerCase().includes(q) || n.arabic.includes(q)).forEach(n => {
-    const isLearned = learnedIds.has(n.id); const tile = document.createElement('div'); tile.className = `name-tile ${isLearned ? 'learned' : ''}`;
-    tile.innerHTML = `<span class="tile-num">#${n.id}</span><button class="tile-check">${isLearned ? '✅' : '⬜'}</button><div class="tile-arabic arabic">${n.arabic}</div><div class="tile-translit">${n.translit}</div><div class="tile-meaning">${n.meaning}</div>`;
-    tile.querySelector('.tile-check').addEventListener('click', () => { if (learnedIds.has(n.id)) learnedIds.delete(n.id); else learnedIds.add(n.id); saveProgress(); renderGrid(document.getElementById('searchInput').value); });
+  const q = filter.toLowerCase().trim();
+  namesGrid.innerHTML = '';
+  NAMES_DATA.filter(n => !q || String(n.id) === q || n.translit.toLowerCase().includes(q) || n.meaning.toLowerCase().includes(q) || n.arabic.includes(q) || (n.category && n.category.toLowerCase().includes(q))).forEach(n => {
+    const isLearned = learnedIds.has(n.id);
+    const tile = document.createElement('div');
+    tile.className = `name-tile ${isLearned ? 'learned' : ''}`;
+    tile.innerHTML = `<span class="tile-num">#${n.id}</span><button class="tile-check">${isLearned ? '✅' : '⬜'}</button><div class="tile-arabic arabic">${n.arabic}</div><div class="tile-translit">${n.translit}</div><div class="tile-meaning">${n.meaning}</div>${n.category ? `<div class="tile-sub">${n.category}</div>` : ''}`;
+    tile.querySelector('.tile-check').addEventListener('click', () => {
+      if (learnedIds.has(n.id)) learnedIds.delete(n.id); else learnedIds.add(n.id);
+      saveProgress();
+      renderGrid(document.getElementById('searchInput').value);
+    });
     namesGrid.appendChild(tile);
   });
 }
 document.getElementById('searchInput').addEventListener('input', e => renderGrid(e.target.value));
-document.getElementById('resetProgressBtn').addEventListener('click', () => { if (confirm('Fortschritt zurücksetzen?')) { learnedIds.clear(); saveProgress(); renderGrid(); } });
-let fcDeck = [...NAMES_DATA], fcIndex = 0; const flashcardEl = document.getElementById('flashcard');
-function renderFlashcard() { const item = fcDeck[fcIndex]; flashcardEl.classList.remove('flipped'); document.getElementById('fcNum').textContent = `#${item.id}`; document.getElementById('fcArabic').textContent = item.arabic; document.getElementById('fcTranslit').textContent = item.translit; document.getElementById('fcMeaning').textContent = item.meaning; document.getElementById('fcMarkLearned').textContent = learnedIds.has(item.id) ? '✓ Gelernt' : 'Als gelernt markieren'; }
+document.getElementById('resetProgressBtn').addEventListener('click', () => {
+  if (confirm('Fortschritt zurücksetzen?')) { learnedIds.clear(); saveProgress(); renderGrid(); }
+});
+
+let selectedDeepCategory = 'Alle';
+function renderDeepChips() {
+  const cats = ['Alle', ...Array.from(new Set(NAMES_DATA.map(n => n.category).filter(Boolean)))];
+  const wrap = document.getElementById('deepCategoryChips');
+  wrap.innerHTML = '';
+  cats.forEach(cat => {
+    const b = document.createElement('button');
+    b.className = `chip ${selectedDeepCategory === cat ? 'active' : ''}`;
+    b.textContent = cat;
+    b.addEventListener('click', () => { selectedDeepCategory = cat; renderDeepChips(); renderDeepList(); });
+    wrap.appendChild(b);
+  });
+}
+function renderDeepList() {
+  const q = (document.getElementById('deepSearch').value || '').toLowerCase().trim();
+  const wrap = document.getElementById('deepList');
+  wrap.innerHTML = '';
+  const items = NAMES_DATA.filter(n => {
+    const catOk = selectedDeepCategory === 'Alle' || n.category === selectedDeepCategory;
+    const qOk = !q || String(n.id) === q || n.translit.toLowerCase().includes(q) || n.meaning.toLowerCase().includes(q) || (n.bullets || []).some(b => b.toLowerCase().includes(q)) || (n.dua_fit || '').toLowerCase().includes(q);
+    return catOk && qOk;
+  });
+  items.slice(0, 30).forEach(n => {
+    const card = document.createElement('div');
+    card.className = 'deep-card';
+    const bulletsHtml = (n.bullets || []).map(b => `<li>${b}</li>`).join('');
+    card.innerHTML = `
+      <div class="deep-top">
+        <div>
+          <span style="font-size:0.8rem;font-weight:700;color:var(--text-muted);">#${n.id} · ${n.category || ''}</span>
+          <div style="font-size:1.15rem;font-weight:700;color:var(--primary-dark);">${n.translit} – ${n.meaning}</div>
+        </div>
+        <div class="arabic" style="font-size:1.8rem;color:var(--primary);">${n.arabic}</div>
+      </div>
+      <ul class="deep-bullets">${bulletsHtml}</ul>
+      <div class="dua-box">
+        <div class="dua-label">Für eigene Duas passend</div>
+        <div style="font-size:0.9rem;">${n.dua_fit || ''}</div>
+        <div class="dua-quote">„${n.dua_example || ''}“</div>
+      </div>
+    `;
+    wrap.appendChild(card);
+  });
+  if (items.length > 30) {
+    const note = document.createElement('p');
+    note.style.cssText = 'font-size:0.85rem;color:var(--text-muted);text-align:center;margin-top:8px;';
+    note.textContent = `Zeige 30 von ${items.length} Treffern – nutze Suche oder Kategorie, um gezielt zu filtern.`;
+    wrap.appendChild(note);
+  }
+}
+document.getElementById('deepSearch').addEventListener('input', renderDeepList);
+
+const DUA_SITUATIONS = [
+  { id: 'vergebung', title: 'Vergebung & Neuanfang', desc: 'Wenn man Schuld ablegen, Scham lösen oder aufrichtig umkehren möchte.', ids: [14, 34, 82, 80] },
+  { id: 'angst', title: 'Angst, Enge & Sorgen', desc: 'Wenn die Brust eng ist, Umstände unklar sind oder Schutz gebraucht wird.', ids: [30, 5, 6, 7, 38] },
+  { id: 'entscheidung', title: 'Entscheidungen & Klarheit', desc: 'Bei Weggabelungen, Prüfungen, Berufswahl und Orientierung.', ids: [93, 94, 18, 46, 19] },
+  { id: 'rizq', title: 'Versorgung & Segen', desc: 'Für halal-Einkommen, Auskommen, Dankbarkeit und innere Genügsamkeit.', ids: [17, 16, 42, 88, 89] },
+  { id: 'sabr', title: 'Geduld & Ausdauer', desc: 'Bei langen Wartezeiten, Krankheit, Erziehung oder anhaltendem Druck.', ids: [99, 32, 54, 53] },
+  { id: 'dua_hope', title: 'Hoffnung & Erhörung', desc: 'Wenn man ein Herzensanliegen vor Gott legt und auf Antwort hofft.', ids: [1, 2, 44, 47, 85] }
+];
+let activeSituation = DUA_SITUATIONS[0].id;
+function renderSituations() {
+  const grid = document.getElementById('situationGrid');
+  grid.innerHTML = '';
+  DUA_SITUATIONS.forEach(s => {
+    const btn = document.createElement('button');
+    btn.className = `situation-card ${s.id === activeSituation ? 'active' : ''}`;
+    btn.innerHTML = `<div class="situation-title">${s.title}</div><div class="situation-desc">${s.desc}</div>`;
+    btn.addEventListener('click', () => { activeSituation = s.id; renderSituations(); renderDuaResults(); });
+    grid.appendChild(btn);
+  });
+}
+function renderDuaResults() {
+  const s = DUA_SITUATIONS.find(x => x.id === activeSituation) || DUA_SITUATIONS[0];
+  const wrap = document.getElementById('duaResults');
+  wrap.innerHTML = `<h3 style="font-size:1rem;color:var(--primary);margin-bottom:10px;">Passende Namen für: ${s.title}</h3>`;
+  s.ids.forEach(id => {
+    const n = NAMES_DATA.find(item => item.id === id);
+    if (!n) return;
+    const card = document.createElement('div');
+    card.className = 'deep-card';
+    card.innerHTML = `
+      <div class="deep-top">
+        <div>
+          <span style="font-size:0.8rem;font-weight:700;color:var(--text-muted);">#${n.id}</span>
+          <div style="font-size:1.1rem;font-weight:700;color:var(--primary-dark);">${n.translit} – ${n.meaning}</div>
+        </div>
+        <div class="arabic" style="font-size:1.7rem;color:var(--primary);">${n.arabic}</div>
+      </div>
+      <div class="dua-box">
+        <div class="dua-label">Warum passend</div>
+        <div style="font-size:0.9rem;">${n.dua_fit || ''}</div>
+        <div class="dua-quote">„${n.dua_example || ''}“</div>
+      </div>
+    `;
+    wrap.appendChild(card);
+  });
+}
+
+let fcDeck = [...NAMES_DATA], fcIndex = 0;
+const flashcardEl = document.getElementById('flashcard');
+function renderFlashcard() {
+  const item = fcDeck[fcIndex];
+  flashcardEl.classList.remove('flipped');
+  document.getElementById('fcNum').textContent = `#${item.id}`;
+  document.getElementById('fcArabic').textContent = item.arabic;
+  document.getElementById('fcTranslit').textContent = item.translit;
+  document.getElementById('fcMeaning').textContent = item.meaning;
+  document.getElementById('fcDeep').textContent = item.bullets && item.bullets[0] ? item.bullets[0] : '';
+  document.getElementById('fcMarkLearned').textContent = learnedIds.has(item.id) ? '✓ Gelernt' : 'Als gelernt markieren';
+}
 document.getElementById('flashcardScene').addEventListener('click', () => flashcardEl.classList.toggle('flipped'));
 document.getElementById('fcPrev').addEventListener('click', () => { fcIndex = (fcIndex - 1 + fcDeck.length) % fcDeck.length; renderFlashcard(); });
 document.getElementById('fcNext').addEventListener('click', () => { fcIndex = (fcIndex + 1) % fcDeck.length; renderFlashcard(); });
 document.getElementById('fcShuffle').addEventListener('click', () => { fcDeck.sort(() => Math.random() - 0.5); fcIndex = 0; renderFlashcard(); });
-document.getElementById('fcMarkLearned').addEventListener('click', () => { const id = fcDeck[fcIndex].id; if (learnedIds.has(id)) learnedIds.delete(id); else learnedIds.add(id); saveProgress(); renderFlashcard(); renderGrid(); });
+document.getElementById('fcMarkLearned').addEventListener('click', () => {
+  const id = fcDeck[fcIndex].id;
+  if (learnedIds.has(id)) learnedIds.delete(id); else learnedIds.add(id);
+  saveProgress(); renderFlashcard(); renderGrid();
+});
+
 function pickRandom(arr, count) { return [...arr].sort(() => Math.random() - 0.5).slice(0, count); }
-function loadQuiz() { const target = NAMES_DATA[Math.floor(Math.random() * NAMES_DATA.length)]; const options = [target, ...pickRandom(NAMES_DATA.filter(n => n.id !== target.id), 3)].sort(() => Math.random() - 0.5); document.getElementById('qzArabic').textContent = target.arabic; document.getElementById('qzTranslit').textContent = target.translit; document.getElementById('qzFeedback').textContent = ''; const c = document.getElementById('qzOptions'); c.innerHTML = ''; options.forEach(opt => { const b = document.createElement('button'); b.className = 'quiz-option'; b.textContent = opt.meaning; b.addEventListener('click', () => { Array.from(c.children).forEach(x => x.disabled = true); if (opt.id === target.id) { b.classList.add('correct'); document.getElementById('qzFeedback').textContent = 'Richtig!'; learnedIds.add(target.id); saveProgress(); } else { b.classList.add('wrong'); document.getElementById('qzFeedback').textContent = `Falsch. Richtig: ${target.meaning}`; } }); c.appendChild(b); }); }
+
+function loadQuiz() {
+  const target = NAMES_DATA[Math.floor(Math.random() * NAMES_DATA.length)];
+  const options = [target, ...pickRandom(NAMES_DATA.filter(n => n.id !== target.id), 3)].sort(() => Math.random() - 0.5);
+  document.getElementById('qzArabic').textContent = target.arabic;
+  document.getElementById('qzTranslit').textContent = target.translit;
+  document.getElementById('qzFeedback').textContent = '';
+  const c = document.getElementById('qzOptions');
+  c.innerHTML = '';
+  options.forEach(opt => {
+    const b = document.createElement('button');
+    b.className = 'quiz-option';
+    b.textContent = opt.meaning;
+    b.addEventListener('click', () => {
+      Array.from(c.children).forEach((x, idx) => {
+        x.disabled = true;
+        if (options[idx].id === target.id && opt.id !== target.id) {
+          x.classList.add('reveal-correct');
+        }
+      });
+      if (opt.id === target.id) {
+        b.classList.add('correct');
+        document.getElementById('qzFeedback').textContent = 'Richtig!';
+        learnedIds.add(target.id);
+        saveProgress();
+      } else {
+        b.classList.add('wrong');
+        document.getElementById('qzFeedback').textContent = 'Nicht ganz – die richtige Karte leuchtet hellgrün.';
+      }
+    });
+    c.appendChild(b);
+  });
+}
 document.getElementById('qzNext').addEventListener('click', loadQuiz);
-function loadReverseQuiz() { const target = NAMES_DATA[Math.floor(Math.random() * NAMES_DATA.length)]; const options = [target, ...pickRandom(NAMES_DATA.filter(n => n.id !== target.id), 3)].sort(() => Math.random() - 0.5); document.getElementById('rvMeaning').textContent = target.meaning; document.getElementById('rvFeedback').textContent = ''; const c = document.getElementById('rvOptions'); c.innerHTML = ''; options.forEach(opt => { const b = document.createElement('button'); b.className = 'quiz-option'; b.innerHTML = `<div class="arabic" style="font-size:1.5rem;">${opt.arabic}</div><div>${opt.translit}</div>`; b.addEventListener('click', () => { Array.from(c.children).forEach(x => x.disabled = true); if (opt.id === target.id) { b.classList.add('correct'); document.getElementById('rvFeedback').textContent = 'Richtig!'; learnedIds.add(target.id); saveProgress(); } else { b.classList.add('wrong'); document.getElementById('rvFeedback').textContent = `Falsch. Richtig: ${target.translit}`; } }); c.appendChild(b); }); }
+
+function loadReverseQuiz() {
+  const target = NAMES_DATA[Math.floor(Math.random() * NAMES_DATA.length)];
+  const options = [target, ...pickRandom(NAMES_DATA.filter(n => n.id !== target.id), 3)].sort(() => Math.random() - 0.5);
+  document.getElementById('rvMeaning').textContent = target.meaning;
+  document.getElementById('rvFeedback').textContent = '';
+  const c = document.getElementById('rvOptions');
+  c.innerHTML = '';
+  options.forEach(opt => {
+    const b = document.createElement('button');
+    b.className = 'quiz-option';
+    b.innerHTML = `<div class="arabic" style="font-size:1.5rem;">${opt.arabic}</div><div>${opt.translit}</div>`;
+    b.addEventListener('click', () => {
+      Array.from(c.children).forEach((x, idx) => {
+        x.disabled = true;
+        if (options[idx].id === target.id && opt.id !== target.id) {
+          x.classList.add('reveal-correct');
+        }
+      });
+      if (opt.id === target.id) {
+        b.classList.add('correct');
+        document.getElementById('rvFeedback').textContent = 'Richtig!';
+        learnedIds.add(target.id);
+        saveProgress();
+      } else {
+        b.classList.add('wrong');
+        document.getElementById('rvFeedback').textContent = 'Nicht ganz – die richtige Karte leuchtet hellgrün.';
+      }
+    });
+    c.appendChild(b);
+  });
+}
 document.getElementById('rvNext').addEventListener('click', loadReverseQuiz);
+
 let matchLeftSel = null, matchRightSel = null, matchFound = 0;
-function loadMatch() { matchLeftSel = null; matchRightSel = null; matchFound = 0; document.getElementById('matchFeedback').textContent = ''; const subset = pickRandom(NAMES_DATA, 5); const l = document.getElementById('matchLeft'), r = document.getElementById('matchRight'); l.innerHTML = ''; r.innerHTML = ''; subset.forEach(item => { const el = document.createElement('div'); el.className = 'match-item'; el.dataset.id = item.id; el.innerHTML = `<span class="arabic" style="font-size:1.3rem;">${item.arabic}</span><span style="font-size:0.85rem;color:var(--primary);">${item.translit}</span>`; el.addEventListener('click', () => { l.querySelectorAll('.match-item').forEach(x => x.classList.remove('selected')); el.classList.add('selected'); matchLeftSel = el; checkMatch(); }); l.appendChild(el); }); [...subset].sort(() => Math.random() - 0.5).forEach(item => { const el = document.createElement('div'); el.className = 'match-item'; el.dataset.id = item.id; el.textContent = item.meaning; el.addEventListener('click', () => { r.querySelectorAll('.match-item').forEach(x => x.classList.remove('selected')); el.classList.add('selected'); matchRightSel = el; checkMatch(); }); r.appendChild(el); }); }
-function checkMatch() { if (!matchLeftSel || !matchRightSel) return; if (matchLeftSel.dataset.id === matchRightSel.dataset.id) { matchLeftSel.classList.remove('selected'); matchRightSel.classList.remove('selected'); matchLeftSel.classList.add('matched'); matchRightSel.classList.add('matched'); matchFound++; document.getElementById('matchFeedback').textContent = matchFound === 5 ? 'Alle Paare richtig!' : 'Richtiges Paar!'; } else { document.getElementById('matchFeedback').textContent = 'Passt nicht.'; matchLeftSel.classList.remove('selected'); matchRightSel.classList.remove('selected'); } matchLeftSel = null; matchRightSel = null; }
+function loadMatch() {
+  matchLeftSel = null; matchRightSel = null; matchFound = 0;
+  document.getElementById('matchFeedback').textContent = '';
+  const subset = pickRandom(NAMES_DATA, 5);
+  const l = document.getElementById('matchLeft'), r = document.getElementById('matchRight');
+  l.innerHTML = ''; r.innerHTML = '';
+  subset.forEach(item => {
+    const el = document.createElement('div');
+    el.className = 'match-item'; el.dataset.id = item.id;
+    el.innerHTML = `<span class="arabic" style="font-size:1.3rem;">${item.arabic}</span><span style="font-size:0.85rem;color:var(--primary);">${item.translit}</span>`;
+    el.addEventListener('click', () => { l.querySelectorAll('.match-item').forEach(x => x.classList.remove('selected')); el.classList.add('selected'); matchLeftSel = el; checkMatch(); });
+    l.appendChild(el);
+  });
+  [...subset].sort(() => Math.random() - 0.5).forEach(item => {
+    const el = document.createElement('div');
+    el.className = 'match-item'; el.dataset.id = item.id; el.textContent = item.meaning;
+    el.addEventListener('click', () => { r.querySelectorAll('.match-item').forEach(x => x.classList.remove('selected')); el.classList.add('selected'); matchRightSel = el; checkMatch(); });
+    r.appendChild(el);
+  });
+}
+function checkMatch() {
+  if (!matchLeftSel || !matchRightSel) return;
+  if (matchLeftSel.dataset.id === matchRightSel.dataset.id) {
+    matchLeftSel.classList.remove('selected'); matchRightSel.classList.remove('selected');
+    matchLeftSel.classList.add('matched'); matchRightSel.classList.add('matched');
+    matchFound++;
+    document.getElementById('matchFeedback').textContent = matchFound === 5 ? 'Alle Paare richtig!' : 'Richtiges Paar!';
+  } else {
+    document.getElementById('matchFeedback').textContent = 'Passt nicht.';
+    matchLeftSel.classList.remove('selected'); matchRightSel.classList.remove('selected');
+  }
+  matchLeftSel = null; matchRightSel = null;
+}
 document.getElementById('matchNewBtn').addEventListener('click', loadMatch);
+
 let wrTarget = null;
-function loadWrite() { wrTarget = NAMES_DATA[Math.floor(Math.random() * NAMES_DATA.length)]; document.getElementById('wrMeaning').textContent = wrTarget.meaning; document.getElementById('wrArabic').textContent = wrTarget.arabic; document.getElementById('wrInput').value = ''; document.getElementById('wrFeedback').textContent = ''; }
+function loadWrite() {
+  wrTarget = NAMES_DATA[Math.floor(Math.random() * NAMES_DATA.length)];
+  document.getElementById('wrMeaning').textContent = wrTarget.meaning;
+  document.getElementById('wrArabic').textContent = wrTarget.arabic;
+  document.getElementById('wrInput').value = '';
+  document.getElementById('wrFeedback').textContent = '';
+}
 function norm(s) { return s.toLowerCase().replace(/[^a-z]/g, ''); }
-document.getElementById('wrCheckBtn').addEventListener('click', () => { const v = document.getElementById('wrInput').value; if (norm(v) === norm(wrTarget.translit)) { document.getElementById('wrFeedback').textContent = `Richtig! (${wrTarget.translit})`; learnedIds.add(wrTarget.id); saveProgress(); } else { document.getElementById('wrFeedback').textContent = `Gesucht: ${wrTarget.translit}`; } });
+document.getElementById('wrCheckBtn').addEventListener('click', () => {
+  const v = document.getElementById('wrInput').value;
+  if (norm(v) === norm(wrTarget.translit)) {
+    document.getElementById('wrFeedback').textContent = `Richtig! (${wrTarget.translit})`;
+    learnedIds.add(wrTarget.id); saveProgress();
+  } else {
+    document.getElementById('wrFeedback').textContent = 'Noch nicht passend – versuch es mit „Tipp“ oder „Weiter“.';
+  }
+});
 document.getElementById('wrHintBtn').addEventListener('click', () => { document.getElementById('wrFeedback').textContent = `Tipp: ${wrTarget.translit.slice(0, 4)}...`; });
 document.getElementById('wrNextBtn').addEventListener('click', loadWrite);
+
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('./sw.js').then(reg => reg.update()).catch(() => {});
   });
 }
-updateProgressUI(); renderGrid(); renderFlashcard(); loadQuiz(); loadReverseQuiz(); loadMatch(); loadWrite();
+
+updateProgressUI();
+renderGrid();
+renderDeepChips();
+renderDeepList();
+renderSituations();
+renderDuaResults();
+renderFlashcard();
+loadQuiz();
+loadReverseQuiz();
+loadMatch();
+loadWrite();
 </script>
 </body>
 </html>
