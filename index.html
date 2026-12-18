@@ -113,6 +113,16 @@
     .situation-title { font-weight:700; color:var(--primary-dark); margin-bottom:4px; }
     .situation-desc { font-size:0.86rem; color:var(--text-muted); }
 
+
+    .card-top-bar { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap; margin-bottom:8px; }
+    .switch-wrap { display:inline-flex; align-items:center; gap:8px; font-size:0.84rem; font-weight:600; color:var(--text-muted); cursor:pointer; user-select:none; }
+    .switch { position:relative; display:inline-block; width:44px; height:24px; flex-shrink:0; }
+    .switch input { opacity:0; width:0; height:0; }
+    .slider { position:absolute; cursor:pointer; inset:0; background:#cbd5e1; transition:0.25s; border-radius:999px; }
+    .slider:before { position:absolute; content:""; height:18px; width:18px; left:3px; bottom:3px; background:#fff; transition:0.25s; border-radius:999px; box-shadow:0 1px 3px rgba(0,0,0,0.2); }
+    .switch input:checked + .slider { background:var(--primary); }
+    .switch input:checked + .slider:before { transform:translateX(20px); }
+
     .input-box { width:100%; max-width:400px; padding:12px 16px; border-radius:12px; border:2px solid var(--border); font-size:1rem; text-align:center; margin:12px auto; display:block; }
     .feedback { margin-top:12px; font-weight:600; min-height:24px; }
     .hidden { display:none !important; }
@@ -203,7 +213,13 @@
 
   <section id="tab-quiz" class="tab-panel hidden">
     <div class="card" style="text-align:center;">
-      <p style="color:var(--text-muted);font-size:0.9rem;">Was bedeutet dieser Name?</p>
+      <div class="card-top-bar">
+        <p style="color:var(--text-muted);font-size:0.9rem;margin:0;">Was bedeutet dieser Name?</p>
+        <label class="switch-wrap" title="Nur noch nicht als gelernt markierte Namen abfragen">
+          <span class="switch"><input type="checkbox" class="only-unlearned-toggle"><span class="slider"></span></span>
+          <span>Nur offene</span>
+        </label>
+      </div>
       <div class="arabic" id="qzArabic" style="font-size:3rem;color:var(--primary-dark);margin:12px 0 4px;"></div>
       <div id="qzTranslit" style="font-size:1.2rem;font-weight:700;color:var(--primary);"></div>
       <div id="qzOptions" class="quiz-options"></div>
@@ -214,7 +230,13 @@
 
   <section id="tab-reverse" class="tab-panel hidden">
     <div class="card" style="text-align:center;">
-      <p style="color:var(--text-muted);font-size:0.9rem;">Welcher Name hat diese Bedeutung?</p>
+      <div class="card-top-bar">
+        <p style="color:var(--text-muted);font-size:0.9rem;margin:0;">Welcher Name hat diese Bedeutung?</p>
+        <label class="switch-wrap" title="Nur noch nicht als gelernt markierte Namen abfragen">
+          <span class="switch"><input type="checkbox" class="only-unlearned-toggle"><span class="slider"></span></span>
+          <span>Nur offene</span>
+        </label>
+      </div>
       <div id="rvMeaning" style="font-size:1.6rem;font-weight:700;color:var(--primary-dark);margin:16px 0;"></div>
       <div id="rvOptions" class="quiz-options"></div>
       <div id="rvFeedback" class="feedback"></div>
@@ -224,9 +246,15 @@
 
   <section id="tab-match" class="tab-panel hidden">
     <div class="card">
-      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
-        <p style="color:var(--text-muted);font-size:0.9rem;">Ordne jeweils den arabischen Namen der passenden Bedeutung zu.</p>
-        <button id="matchNewBtn" class="btn btn-secondary">Neue Runde</button>
+      <div class="card-top-bar">
+        <p style="color:var(--text-muted);font-size:0.9rem;margin:0;">Ordne jeweils den arabischen Namen der passenden Bedeutung zu.</p>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <label class="switch-wrap" title="Nur noch nicht als gelernt markierte Namen zuordnen">
+            <span class="switch"><input type="checkbox" class="only-unlearned-toggle"><span class="slider"></span></span>
+            <span>Nur offene</span>
+          </label>
+          <button id="matchNewBtn" class="btn btn-secondary">Neue Runde</button>
+        </div>
       </div>
       <div class="match-grid"><div id="matchLeft" class="match-col"></div><div id="matchRight" class="match-col"></div></div>
       <div id="matchFeedback" class="feedback" style="text-align:center;"></div>
@@ -235,7 +263,13 @@
 
   <section id="tab-write" class="tab-panel hidden">
     <div class="card" style="text-align:center;">
-      <p style="color:var(--text-muted);font-size:0.9rem;">Gib die Umschrift (z. B. Ar-Rahman) für diese Bedeutung ein:</p>
+      <div class="card-top-bar">
+        <p style="color:var(--text-muted);font-size:0.9rem;margin:0;">Gib die Umschrift (z. B. Ar-Rahman) für diese Bedeutung ein:</p>
+        <label class="switch-wrap" title="Nur noch nicht als gelernt markierte Namen schreiben">
+          <span class="switch"><input type="checkbox" class="only-unlearned-toggle"><span class="slider"></span></span>
+          <span>Nur offene</span>
+        </label>
+      </div>
       <div id="wrMeaning" style="font-size:1.5rem;font-weight:700;color:var(--primary-dark);margin:14px 0 6px;"></div>
       <div class="arabic" id="wrArabic" style="font-size:2.2rem;color:var(--primary);margin-bottom:10px;"></div>
       <input type="text" id="wrInput" class="input-box" placeholder="Umschrift eingeben...">
@@ -1811,14 +1845,40 @@ document.getElementById('fcMarkLearned').addEventListener('click', () => {
   saveProgress(); renderFlashcard(); renderGrid();
 });
 
+let onlyUnlearned = localStorage.getItem('asma_only_unlearned') === '1';
+function syncUnlearnedToggles() {
+  document.querySelectorAll('.only-unlearned-toggle').forEach(cb => { cb.checked = onlyUnlearned; });
+}
+document.querySelectorAll('.only-unlearned-toggle').forEach(cb => {
+  cb.addEventListener('change', () => {
+    onlyUnlearned = cb.checked;
+    localStorage.setItem('asma_only_unlearned', onlyUnlearned ? '1' : '0');
+    syncUnlearnedToggles();
+    loadQuiz();
+    loadReverseQuiz();
+    loadMatch();
+    loadWrite();
+  });
+});
+syncUnlearnedToggles();
+
+function getPracticePool(minCount = 1) {
+  if (!onlyUnlearned) return { pool: NAMES_DATA, fallback: false };
+  const unlearned = NAMES_DATA.filter(n => !learnedIds.has(n.id));
+  if (unlearned.length >= minCount) return { pool: unlearned, fallback: false };
+  return { pool: NAMES_DATA, fallback: true };
+}
+
 function pickRandom(arr, count) { return [...arr].sort(() => Math.random() - 0.5).slice(0, count); }
 
 function loadQuiz() {
-  const target = NAMES_DATA[Math.floor(Math.random() * NAMES_DATA.length)];
-  const options = [target, ...pickRandom(NAMES_DATA.filter(n => n.id !== target.id), 3)].sort(() => Math.random() - 0.5);
+  const { pool, fallback } = getPracticePool(1);
+  const target = pool[Math.floor(Math.random() * pool.length)];
+  const distractors = NAMES_DATA.filter(n => n.id !== target.id);
+  const options = [target, ...pickRandom(distractors, 3)].sort(() => Math.random() - 0.5);
   document.getElementById('qzArabic').textContent = target.arabic;
   document.getElementById('qzTranslit').textContent = target.translit;
-  document.getElementById('qzFeedback').textContent = '';
+  document.getElementById('qzFeedback').textContent = fallback ? 'Alle Namen sind bereits abgehakt – zeige wieder alle.' : '';
   const c = document.getElementById('qzOptions');
   c.innerHTML = '';
   options.forEach(opt => {
@@ -1848,10 +1908,12 @@ function loadQuiz() {
 document.getElementById('qzNext').addEventListener('click', loadQuiz);
 
 function loadReverseQuiz() {
-  const target = NAMES_DATA[Math.floor(Math.random() * NAMES_DATA.length)];
-  const options = [target, ...pickRandom(NAMES_DATA.filter(n => n.id !== target.id), 3)].sort(() => Math.random() - 0.5);
+  const { pool, fallback } = getPracticePool(1);
+  const target = pool[Math.floor(Math.random() * pool.length)];
+  const distractors = NAMES_DATA.filter(n => n.id !== target.id);
+  const options = [target, ...pickRandom(distractors, 3)].sort(() => Math.random() - 0.5);
   document.getElementById('rvMeaning').textContent = target.meaning;
-  document.getElementById('rvFeedback').textContent = '';
+  document.getElementById('rvFeedback').textContent = fallback ? 'Alle Namen sind bereits abgehakt – zeige wieder alle.' : '';
   const c = document.getElementById('rvOptions');
   c.innerHTML = '';
   options.forEach(opt => {
@@ -1883,8 +1945,10 @@ document.getElementById('rvNext').addEventListener('click', loadReverseQuiz);
 let matchLeftSel = null, matchRightSel = null, matchFound = 0;
 function loadMatch() {
   matchLeftSel = null; matchRightSel = null; matchFound = 0;
-  document.getElementById('matchFeedback').textContent = '';
-  const subset = pickRandom(NAMES_DATA, 5);
+  const { pool, fallback } = getPracticePool(2);
+  const count = Math.min(5, pool.length);
+  document.getElementById('matchFeedback').textContent = fallback ? 'Alle Namen sind bereits abgehakt – zeige wieder alle.' : '';
+  const subset = pickRandom(pool, count);
   const l = document.getElementById('matchLeft'), r = document.getElementById('matchRight');
   l.innerHTML = ''; r.innerHTML = '';
   subset.forEach(item => {
@@ -1907,7 +1971,7 @@ function checkMatch() {
     matchLeftSel.classList.remove('selected'); matchRightSel.classList.remove('selected');
     matchLeftSel.classList.add('matched'); matchRightSel.classList.add('matched');
     matchFound++;
-    document.getElementById('matchFeedback').textContent = matchFound === 5 ? 'Alle Paare richtig!' : 'Richtiges Paar!';
+    document.getElementById('matchFeedback').textContent = matchFound >= document.getElementById('matchLeft').children.length ? 'Alle Paare richtig!' : 'Richtiges Paar!';
   } else {
     document.getElementById('matchFeedback').textContent = 'Passt nicht.';
     matchLeftSel.classList.remove('selected'); matchRightSel.classList.remove('selected');
@@ -1918,11 +1982,12 @@ document.getElementById('matchNewBtn').addEventListener('click', loadMatch);
 
 let wrTarget = null;
 function loadWrite() {
-  wrTarget = NAMES_DATA[Math.floor(Math.random() * NAMES_DATA.length)];
+  const { pool, fallback } = getPracticePool(1);
+  wrTarget = pool[Math.floor(Math.random() * pool.length)];
   document.getElementById('wrMeaning').textContent = wrTarget.meaning;
   document.getElementById('wrArabic').textContent = wrTarget.arabic;
   document.getElementById('wrInput').value = '';
-  document.getElementById('wrFeedback').textContent = '';
+  document.getElementById('wrFeedback').textContent = fallback ? 'Alle Namen sind bereits abgehakt – zeige wieder alle.' : '';
 }
 function norm(s) { return s.toLowerCase().replace(/[^a-z]/g, ''); }
 document.getElementById('wrCheckBtn').addEventListener('click', () => {
