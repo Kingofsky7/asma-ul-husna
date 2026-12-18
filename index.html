@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Asma ul Husna – Die 99 Namen Allahs</title>
+  <meta name="description" content="Lern-App für die 99 Namen von اللّٰهُ سُبْحَانَهُ وَتَعَالَىٰ mit arabischer Schrift, Umschrift, Bedeutung und verschiedenen Lerntechniken.">
+  <meta name="theme-color" content="#065f46">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="99 Namen">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/png" href="./icon-192.png">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <style>
+    :root { --primary:#065f46; --primary-light:#047857; --primary-dark:#022c22; --accent:#d97706; --accent-light:#fef3c7; --bg:#f8fafc; --card-bg:#fff; --text:#0f172a; --text-muted:#64748b; --border:#e2e8f0; --success:#16a34a; --success-bg:#dcfce7; --danger:#dc2626; --danger-bg:#fee2e2; --radius:16px; --shadow:0 4px 12px rgba(0,0,0,0.06); }
+    * { box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; }
+    body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; background:var(--bg); color:var(--text); line-height:1.5; padding-bottom:40px; }
+    .arabic { font-family:"Amiri","Traditional Arabic","Scheherazade New","Geeza Pro",serif; direction:rtl; font-weight:700; }
+    header { background:linear-gradient(135deg,var(--primary-dark),var(--primary)); color:#fff; padding:20px 16px; position:sticky; top:0; z-index:100; box-shadow:0 2px 10px rgba(0,0,0,0.15); }
+    .header-inner { max-width:960px; margin:0 auto; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; }
+    .brand h1 { font-size:1.25rem; display:flex; align-items:center; gap:8px; }
+    .brand p { font-size:0.85rem; opacity:0.9; }
+    .header-actions { display:flex; gap:8px; flex-wrap:wrap; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:6px; padding:8px 14px; border-radius:10px; border:none; font-size:0.9rem; font-weight:600; cursor:pointer; transition:all 0.2s ease; }
+    .btn-accent { background:#fbbf24; color:#022c22; }
+    .btn-outline-light { background:rgba(255,255,255,0.15); color:#fff; border:1px solid rgba(255,255,255,0.3); }
+    .btn-primary { background:var(--primary); color:#fff; }
+    .btn-secondary { background:#e2e8f0; color:var(--text); }
+    .btn-success { background:var(--success); color:#fff; }
+    .container { max-width:960px; margin:20px auto; padding:0 16px; }
+    .progress-card { background:var(--card-bg); border-radius:var(--radius); padding:16px 20px; box-shadow:var(--shadow); margin-bottom:20px; border:1px solid var(--border); }
+    .progress-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; font-size:0.95rem; font-weight:600; }
+    .progress-track { width:100%; height:12px; background:#e2e8f0; border-radius:999px; overflow:hidden; }
+    .progress-fill { height:100%; background:linear-gradient(90deg,var(--primary),#10b981); border-radius:999px; transition:width 0.4s ease; width:0%; }
+    .tabs { display:flex; gap:8px; overflow-x:auto; padding-bottom:6px; margin-bottom:20px; scrollbar-width:none; }
+    .tabs::-webkit-scrollbar { display:none; }
+    .tab-btn { white-space:nowrap; padding:10px 16px; border-radius:999px; border:1px solid var(--border); background:var(--card-bg); color:var(--text-muted); font-weight:600; font-size:0.9rem; cursor:pointer; }
+    .tab-btn.active { background:var(--primary); color:#fff; border-color:var(--primary); }
+    .card { background:var(--card-bg); border-radius:var(--radius); padding:24px; box-shadow:var(--shadow); border:1px solid var(--border); margin-bottom:20px; }
+    .flashcard-scene { perspective:1000px; width:100%; max-width:520px; height:300px; margin:0 auto 20px; cursor:pointer; }
+    .flashcard { width:100%; height:100%; position:relative; transform-style:preserve-3d; transition:transform 0.55s cubic-bezier(0.4,0.2,0.2,1); }
+    .flashcard.flipped { transform:rotateY(180deg); }
+    .flashcard-face { position:absolute; width:100%; height:100%; backface-visibility:hidden; border-radius:var(--radius); display:flex; flex-direction:column; align-items:center; justify-content:center; padding:24px; text-align:center; box-shadow:0 8px 24px rgba(0,0,0,0.08); border:2px solid var(--border); }
+    .flashcard-front { background:linear-gradient(145deg,#ffffff,#f0fdf4); }
+    .flashcard-back { background:linear-gradient(145deg,#065f46,#022c22); color:#fff; transform:rotateY(180deg); border-color:var(--primary); }
+    .flashcard-arabic { font-size:3.2rem; color:var(--primary-dark); margin-bottom:8px; }
+    .flashcard-num { position:absolute; top:14px; left:16px; font-size:0.85rem; font-weight:700; color:var(--text-muted); background:#e2e8f0; padding:2px 10px; border-radius:999px; }
+    .flashcard-controls { display:flex; justify-content:center; flex-wrap:wrap; gap:10px; margin-top:12px; }
+    .quiz-options { display:grid; grid-template-columns:1fr; gap:10px; margin-top:16px; }
+    @media (min-width:600px) { .quiz-options { grid-template-columns:1fr 1fr; } }
+    .quiz-option { padding:14px 16px; border-radius:12px; border:2px solid var(--border); background:#fff; font-size:1rem; font-weight:500; cursor:pointer; text-align:center; }
+    .quiz-option.correct { background:var(--success-bg); border-color:var(--success); color:#14532d; font-weight:700; }
+    .quiz-option.wrong { background:var(--danger-bg); border-color:var(--danger); color:#7f1d1d; }
+    .match-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:16px; }
+    .match-col { display:flex; flex-direction:column; gap:10px; }
+    .match-item { padding:12px; border-radius:12px; border:2px solid var(--border); background:#fff; cursor:pointer; text-align:center; font-weight:600; min-height:60px; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+    .match-item.selected { border-color:var(--accent); background:var(--accent-light); }
+    .match-item.matched { border-color:var(--success); background:var(--success-bg); opacity:0.65; pointer-events:none; }
+    .search-bar { width:100%; padding:12px 16px; border-radius:12px; border:1px solid var(--border); font-size:1rem; margin-bottom:16px; }
+    .names-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:14px; }
+    .name-tile { background:#fff; border:1px solid var(--border); border-radius:14px; padding:16px; text-align:center; position:relative; }
+    .name-tile.learned { border-color:var(--success); background:#f0fdf4; }
+    .tile-num { position:absolute; top:10px; left:12px; font-size:0.78rem; font-weight:700; color:var(--text-muted); }
+    .tile-check { position:absolute; top:8px; right:10px; background:none; border:none; font-size:1.2rem; cursor:pointer; }
+    .tile-arabic { font-size:2rem; color:var(--primary-dark); margin:12px 0 4px; }
+    .tile-translit { font-weight:700; color:var(--primary); font-size:1rem; }
+    .tile-meaning { font-size:0.9rem; color:var(--text-muted); margin-top:4px; }
+    .input-box { width:100%; max-width:400px; padding:12px 16px; border-radius:12px; border:2px solid var(--border); font-size:1rem; text-align:center; margin:12px auto; display:block; }
+    .feedback { margin-top:12px; font-weight:600; min-height:24px; }
+    .hidden { display:none !important; }
+    .modal-overlay { position:fixed; inset:0; background:rgba(0,0,0,0.55); display:flex; align-items:center; justify-content:center; padding:16px; z-index:999; }
+    .modal { background:#fff; border-radius:var(--radius); max-width:500px; width:100%; padding:24px; }
+    .modal h3 { margin-bottom:10px; }
+    .modal p, .modal li { font-size:0.92rem; color:var(--text-muted); margin-bottom:8px; }
+    .modal ul { padding-left:20px; margin-bottom:14px; }
+  </style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <h1>Asma ul Husna <span class="arabic" style="font-weight:400;font-size:1.3rem;">أسماء الله الحسنى</span></h1>
+      <p>Die 99 Namen von اللّٰهُ سُبْحَانَهُ وَتَعَالَىٰ lernen</p>
+    </div>
+    <div class="header-actions">
+      <button id="installBtn" class="btn btn-accent">Als App installieren</button>
+      <a href="./asma-ul-husna-99-namen.json" download class="btn btn-outline-light" style="text-decoration:none;">JSON herunterladen</a>
+    </div>
+  </div>
+</header>
+<div class="container">
+  <div class="progress-card">
+    <div class="progress-header"><span>Dein Lernfortschritt</span><span id="progressText">0 / 99 Namen gelernt (0%)</span></div>
+    <div class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
+  </div>
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="overview">Übersicht (99)</button>
+    <button class="tab-btn" data-tab="flashcards">Karteikarten</button>
+    <button class="tab-btn" data-tab="quiz">Quiz: Bedeutung</button>
+    <button class="tab-btn" data-tab="reverse">Quiz: Name</button>
+    <button class="tab-btn" data-tab="match">Paare zuordnen</button>
+    <button class="tab-btn" data-tab="write">Schreibtraining</button>
+  </div>
+  <section id="tab-overview" class="tab-panel">
+    <div class="card">
+      <input type="text" id="searchInput" class="search-bar" placeholder="Suchen nach Name, Umschrift, Bedeutung oder Nummer...">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px;">
+        <span style="font-size:0.88rem;color:var(--text-muted);">Klicke auf das Häkchen, um einen Namen als gelernt zu markieren.</span>
+        <button id="resetProgressBtn" class="btn btn-secondary" style="font-size:0.8rem;padding:6px 10px;">Fortschritt zurücksetzen</button>
+      </div>
+      <div id="namesGrid" class="names-grid"></div>
+    </div>
+  </section>
+  <section id="tab-flashcards" class="tab-panel hidden">
+    <div class="card" style="text-align:center;">
+      <p style="color:var(--text-muted);margin-bottom:14px;">Klicke auf die Karte, um sie umzudrehen.</p>
+      <div class="flashcard-scene" id="flashcardScene">
+        <div class="flashcard" id="flashcard">
+          <div class="flashcard-face flashcard-front">
+            <span class="flashcard-num" id="fcNum">#1</span>
+            <div class="flashcard-arabic arabic" id="fcArabic">الرَّحْمَنُ</div>
+            <div style="font-size:1.2rem;font-weight:600;color:var(--primary);" id="fcTranslit">Ar-Rahman</div>
+          </div>
+          <div class="flashcard-face flashcard-back">
+            <div style="font-size:0.85rem;text-transform:uppercase;letter-spacing:1px;opacity:0.8;margin-bottom:8px;">Bedeutung</div>
+            <div style="font-size:1.5rem;font-weight:700;" id="fcMeaning">Der Allerbarmer</div>
+          </div>
+        </div>
+      </div>
+      <div class="flashcard-controls">
+        <button id="fcPrev" class="btn btn-secondary">← Zurück</button>
+        <button id="fcShuffle" class="btn btn-secondary">Mischen</button>
+        <button id="fcMarkLearned" class="btn btn-success">Als gelernt markieren</button>
+        <button id="fcNext" class="btn btn-primary">Weiter →</button>
+      </div>
+    </div>
+  </section>
+  <section id="tab-quiz" class="tab-panel hidden">
+    <div class="card" style="text-align:center;">
+      <p style="color:var(--text-muted);font-size:0.9rem;">Was bedeutet dieser Name?</p>
+      <div class="arabic" id="qzArabic" style="font-size:3rem;color:var(--primary-dark);margin:12px 0 4px;"></div>
+      <div id="qzTranslit" style="font-size:1.2rem;font-weight:700;color:var(--primary);"></div>
+      <div id="qzOptions" class="quiz-options"></div>
+      <div id="qzFeedback" class="feedback"></div>
+      <button id="qzNext" class="btn btn-primary" style="margin-top:16px;">Nächste Frage →</button>
+    </div>
+  </section>
+  <section id="tab-reverse" class="tab-panel hidden">
+    <div class="card" style="text-align:center;">
+      <p style="color:var(--text-muted);font-size:0.9rem;">Welcher Name hat diese Bedeutung?</p>
+      <div id="rvMeaning" style="font-size:1.6rem;font-weight:700;color:var(--primary-dark);margin:16px 0;"></div>
+      <div id="rvOptions" class="quiz-options"></div>
+      <div id="rvFeedback" class="feedback"></div>
+      <button id="rvNext" class="btn btn-primary" style="margin-top:16px;">Nächste Frage →</button>
+    </div>
+  </section>
+  <section id="tab-match" class="tab-panel hidden">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <p style="color:var(--text-muted);font-size:0.9rem;">Ordne jeweils den arabischen Namen der passenden Bedeutung zu.</p>
+        <button id="matchNewBtn" class="btn btn-secondary">Neue Runde</button>
+      </div>
+      <div class="match-grid"><div id="matchLeft" class="match-col"></div><div id="matchRight" class="match-col"></div></div>
+      <div id="matchFeedback" class="feedback" style="text-align:center;"></div>
+    </div>
+  </section>
+  <section id="tab-write" class="tab-panel hidden">
+    <div class="card" style="text-align:center;">
+      <p style="color:var(--text-muted);font-size:0.9rem;">Gib die Umschrift (z. B. Ar-Rahman) für diese Bedeutung ein:</p>
+      <div id="wrMeaning" style="font-size:1.5rem;font-weight:700;color:var(--primary-dark);margin:14px 0 6px;"></div>
+      <div class="arabic" id="wrArabic" style="font-size:2.2rem;color:var(--primary);margin-bottom:10px;"></div>
+      <input type="text" id="wrInput" class="input-box" placeholder="Umschrift eingeben...">
+      <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;">
+        <button id="wrCheckBtn" class="btn btn-primary">Prüfen</button>
+        <button id="wrHintBtn" class="btn btn-secondary">Tipp</button>
+        <button id="wrNextBtn" class="btn btn-secondary">Weiter →</button>
+      </div>
+      <div id="wrFeedback" class="feedback"></div>
+    </div>
+  </section>
+</div>
+<div id="installModal" class="modal-overlay hidden">
+  <div class="modal">
+    <h3>Als App installieren</h3>
+    <p>So installierst du die App auf deinem Handy:</p>
+    <ul>
+      <li><strong>Android (Chrome):</strong> Tippe oben rechts auf <strong>⋮ → App installieren</strong> (oder <em>Zum Startbildschirm hinzufügen</em>).</li>
+      <li><strong>iPhone / iPad (Safari):</strong> Tippe unten auf das <strong>Teilen-Symbol → Zum Home-Bildschirm</strong>.</li>
+    </ul>
+    <button id="closeModalBtn" class="btn btn-primary" style="width:100%;">Verstanden</button>
+  </div>
+</div>
+<script>
+let NAMES_DATA = [
+  { "id": 1, "arabic": "الرَّحْمَنُ", "translit": "Ar-Rahman", "meaning": "Der Allerbarmer" },
+  { "id": 2, "arabic": "الرَّحِيمُ", "translit": "Ar-Rahim", "meaning": "Der Barmherzige" },
+  { "id": 3, "arabic": "الْمَلِكُ", "translit": "Al-Malik", "meaning": "Der König" },
+  { "id": 4, "arabic": "الْقُدُّوسُ", "translit": "Al-Quddus", "meaning": "Der Heilige" },
+  { "id": 5, "arabic": "السَّلَامُ", "translit": "As-Salam", "meaning": "Der Frieden" },
+  { "id": 6, "arabic": "الْمُؤْمِنُ", "translit": "Al-Mu'min", "meaning": "Der Gewährer der Sicherheit" },
+  { "id": 7, "arabic": "الْمُهَيْمِنُ", "translit": "Al-Muhaymin", "meaning": "Der Beschützer / Wächter" },
+  { "id": 8, "arabic": "الْعَزِيزُ", "translit": "Al-Aziz", "meaning": "Der Allmächtige" },
+  { "id": 9, "arabic": "الْجَبَّارُ", "translit": "Al-Jabbar", "meaning": "Der Unterwerfende / Gewaltige" },
+  { "id": 10, "arabic": "الْمُتَكَبِّرُ", "translit": "Al-Mutakabbir", "meaning": "Der Erhabene / Stolze" },
+  { "id": 11, "arabic": "الْخَالِقُ", "translit": "Al-Khaliq", "meaning": "Der Schöpfer" },
+  { "id": 12, "arabic": "الْبَارِئُ", "translit": "Al-Bari'", "meaning": "Der Erschaffer" },
+  { "id": 13, "arabic": "الْمُصَوِّرُ", "translit": "Al-Musawwir", "meaning": "Der Bildner / Gestalter" },
+  { "id": 14, "arabic": "الْغَفَّارُ", "translit": "Al-Ghaffar", "meaning": "Der Allvergebende" },
+  { "id": 15, "arabic": "الْقَهَّارُ", "translit": "Al-Qahhar", "meaning": "Der Allbezwingende" },
+  { "id": 16, "arabic": "الْوَهَّابُ", "translit": "Al-Wahhab", "meaning": "Der Gebende" },
+  { "id": 17, "arabic": "الرَّزَّاقُ", "translit": "Ar-Razzaq", "meaning": "Der Versorger" },
+  { "id": 18, "arabic": "الْفَتَّاحُ", "translit": "Al-Fattah", "meaning": "Der Öffner / Richter" },
+  { "id": 19, "arabic": "الْعَلِيمُ", "translit": "Al-Alim", "meaning": "Der Allwissende" },
+  { "id": 20, "arabic": "الْقَابِضُ", "translit": "Al-Qabid", "meaning": "Der Einengende / Zurückhaltende" },
+  { "id": 21, "arabic": "الْبَاسِطُ", "translit": "Al-Basit", "meaning": "Der Erweiternde / Ausbreitende" },
+  { "id": 22, "arabic": "الْخَافِضُ", "translit": "Al-Khafid", "meaning": "Der Erniedrigende" },
+  { "id": 23, "arabic": "الرَّافِعُ", "translit": "Ar-Rafi'", "meaning": "Der Erhöhende" },
+  { "id": 24, "arabic": "الْمُعِزُّ", "translit": "Al-Mu'izz", "meaning": "Der Ehrende" },
+  { "id": 25, "arabic": "الْمُذِلُّ", "translit": "Al-Mudhill", "meaning": "Der Demütigende" },
+  { "id": 26, "arabic": "السَّمِيعُ", "translit": "As-Sami'", "meaning": "Der Allhörende" },
+  { "id": 27, "arabic": "الْبَصِيرُ", "translit": "Al-Basir", "meaning": "Der Allsehende" },
+  { "id": 28, "arabic": "الْحَكَمُ", "translit": "Al-Hakam", "meaning": "Der Richter" },
+  { "id": 29, "arabic": "الْعَدْلُ", "translit": "Al-Adl", "meaning": "Der Gerechte" },
+  { "id": 30, "arabic": "اللَّطِيفُ", "translit": "Al-Latif", "meaning": "Der Feinfühlige / Gütige" },
+  { "id": 31, "arabic": "الْخَبِيرُ", "translit": "Al-Khabir", "meaning": "Der Kundige" },
+  { "id": 32, "arabic": "الْحَلِيمُ", "translit": "Al-Halim", "meaning": "Der Nachsichtige / Milde" },
+  { "id": 33, "arabic": "الْعَظِيمُ", "translit": "Al-Azim", "meaning": "Der Großartige" },
+  { "id": 34, "arabic": "الْغَفُورُ", "translit": "Al-Ghafur", "meaning": "Der Allverzeihende" },
+  { "id": 35, "arabic": "الشَّكُورُ", "translit": "Ash-Shakur", "meaning": "Der Dankbare / Anerkennende" },
+  { "id": 36, "arabic": "الْعَلِيُّ", "translit": "Al-Aliyy", "meaning": "Der Allerhöchste" },
+  { "id": 37, "arabic": "الْكَبِيرُ", "translit": "Al-Kabir", "meaning": "Der Große" },
+  { "id": 38, "arabic": "الْحَفِيظُ", "translit": "Al-Hafiz", "meaning": "Der Bewahrende" },
+  { "id": 39, "arabic": "الْمُقِيتُ", "translit": "Al-Muqit", "meaning": "Der Nährende / Erhaltende" },
+  { "id": 40, "arabic": "الْحَسِيبُ", "translit": "Al-Hasib", "meaning": "Der Abrechnende" },
+  { "id": 41, "arabic": "الْجَلِيلُ", "translit": "Al-Jalil", "meaning": "Der Majestätische" },
+  { "id": 42, "arabic": "الْكَرِيمُ", "translit": "Al-Karim", "meaning": "Der Großzügige / Edle" },
+  { "id": 43, "arabic": "الرَّقِيبُ", "translit": "Ar-Raqib", "meaning": "Der Wachsame" },
+  { "id": 44, "arabic": "الْمُجِيبُ", "translit": "Al-Mujib", "meaning": "Der Erhörende" },
+  { "id": 45, "arabic": "الْوَاسِعُ", "translit": "Al-Wasi'", "meaning": "Der Allumfassende" },
+  { "id": 46, "arabic": "الْحَكِيمُ", "translit": "Al-Hakim", "meaning": "Der Allweise" },
+  { "id": 47, "arabic": "الْوَدُودُ", "translit": "Al-Wadud", "meaning": "Der Liebevolle" },
+  { "id": 48, "arabic": "الْمَجِيدُ", "translit": "Al-Majid", "meaning": "Der Ruhmreiche" },
+  { "id": 49, "arabic": "الْبَاعِثُ", "translit": "Al-Ba'ith", "meaning": "Der Wiedererweckende" },
+  { "id": 50, "arabic": "الشَّهِيدُ", "translit": "Ash-Shahid", "meaning": "Der Zeuge" },
+  { "id": 51, "arabic": "الْحَقُّ", "translit": "Al-Haqq", "meaning": "Die Wahrheit" },
+  { "id": 52, "arabic": "الْوَكِيلُ", "translit": "Al-Wakil", "meaning": "Der Vertrauenswürdige / Sachwalter" },
+  { "id": 53, "arabic": "الْقَوِيُّ", "translit": "Al-Qawiyy", "meaning": "Der Starke" },
+  { "id": 54, "arabic": "الْمَتِينُ", "translit": "Al-Matin", "meaning": "Der Standhafte / Feste" },
+  { "id": 55, "arabic": "الْوَلِيُّ", "translit": "Al-Waliyy", "meaning": "Der Schutzherr / Freund" },
+  { "id": 56, "arabic": "الْحَمِيدُ", "translit": "Al-Hamid", "meaning": "Der Lobenswürdige" },
+  { "id": 57, "arabic": "الْمُحْصِي", "translit": "Al-Muhsi", "meaning": "Der Zählende / Erfassende" },
+  { "id": 58, "arabic": "الْمُبْدِئُ", "translit": "Al-Mubdi'", "meaning": "Der Beginnende / Urheber" },
+  { "id": 59, "arabic": "الْمُعِيدُ", "translit": "Al-Mu'id", "meaning": "Der Wiederherstellende" },
+  { "id": 60, "arabic": "الْمُحْيِي", "translit": "Al-Muhyi", "meaning": "Der Lebensspendende" },
+  { "id": 61, "arabic": "الْمُمِيتُ", "translit": "Al-Mumit", "meaning": "Der Sterbenlassende" },
+  { "id": 62, "arabic": "الْحَيُّ", "translit": "Al-Hayy", "meaning": "Der Lebendige" },
+  { "id": 63, "arabic": "الْقَيُّومُ", "translit": "Al-Qayyum", "meaning": "Der Beständige" },
+  { "id": 64, "arabic": "الْوَاجِدُ", "translit": "Al-Wajid", "meaning": "Der Findende / Vollkommene" },
+  { "id": 65, "arabic": "الْمَاجِدُ", "translit": "Al-Majid", "meaning": "Der Edle / Herrliche" },
+  { "id": 66, "arabic": "الْوَاحِدُ", "translit": "Al-Wahid", "meaning": "Der Eine" },
+  { "id": 67, "arabic": "الْأَحَدُ", "translit": "Al-Ahad", "meaning": "Der Einzige" },
+  { "id": 68, "arabic": "الصَّمَدُ", "translit": "As-Samad", "meaning": "Der Absolute / Unabhängige" },
+  { "id": 69, "arabic": "الْقَادِرُ", "translit": "Al-Qadir", "meaning": "Der Mächtige" },
+  { "id": 70, "arabic": "الْمُقْتَدِرُ", "translit": "Al-Muqtadir", "meaning": "Der Allvermögende" },
+  { "id": 71, "arabic": "الْمُقَدِّمُ", "translit": "Al-Muqaddim", "meaning": "Der Voranstellende" },
+  { "id": 72, "arabic": "الْمُؤَخِّرُ", "translit": "Al-Mu'akhkhir", "meaning": "Der Zurückstellende" },
+  { "id": 73, "arabic": "الْأَوَّلُ", "translit": "Al-Awwal", "meaning": "Der Erste" },
+  { "id": 74, "arabic": "الْآخِرُ", "translit": "Al-Akhir", "meaning": "Der Letzte" },
+  { "id": 75, "arabic": "الظَّاهِرُ", "translit": "Az-Zahir", "meaning": "Der Offenkundige" },
+  { "id": 76, "arabic": "الْبَاطِنُ", "translit": "Al-Batin", "meaning": "Der Verborgene" },
+  { "id": 77, "arabic": "الْوَالِي", "translit": "Al-Wali", "meaning": "Der Herrschende / Regierende" },
+  { "id": 78, "arabic": "الْمُتَعَالِي", "translit": "Al-Muta'ali", "meaning": "Der Hocherhabene" },
+  { "id": 79, "arabic": "الْبَرُّ", "translit": "Al-Barr", "meaning": "Der Gütige / Wohltätige" },
+  { "id": 80, "arabic": "التَّوَّابُ", "translit": "At-Tawwab", "meaning": "Der Reue Annehmende" },
+  { "id": 81, "arabic": "الْمُنْتَقِمُ", "translit": "Al-Muntaqim", "meaning": "Der Vergeltende" },
+  { "id": 82, "arabic": "الْعَفُوُّ", "translit": "Al-Afuww", "meaning": "Der Verzeihende / Nachsichtige" },
+  { "id": 83, "arabic": "الرَّءُوفُ", "translit": "Ar-Ra'uf", "meaning": "Der Mitleidige / Sanftmütige" },
+  { "id": 84, "arabic": "مَالِكُ الْمُلْكِ", "translit": "Malik-ul-Mulk", "meaning": "Der Besitzer der Herrschaft" },
+  { "id": 85, "arabic": "ذُو الْجَلَالِ وَالْإِكْرَامِ", "translit": "Dhul-Jalali wal-Ikram", "meaning": "Der Herr der Majestät und Großmut" },
+  { "id": 86, "arabic": "الْمُقْسِطُ", "translit": "Al-Muqsit", "meaning": "Der Unparteiische / Gerechte" },
+  { "id": 87, "arabic": "الْجَامِعُ", "translit": "Al-Jami'", "meaning": "Der Versammelnde" },
+  { "id": 88, "arabic": "الْغَنِيُّ", "translit": "Al-Ghaniyy", "meaning": "Der Reiche / Unbedürftige" },
+  { "id": 89, "arabic": "الْمُغْنِي", "translit": "Al-Mughni", "meaning": "Der Bereichernde" },
+  { "id": 90, "arabic": "الْمَانِعُ", "translit": "Al-Mani'", "meaning": "Der Verwehrende / Beschützende" },
+  { "id": 91, "arabic": "الضَّارُّ", "translit": "Ad-Darr", "meaning": "Der Schaden Zufügende" },
+  { "id": 92, "arabic": "النَّافِعُ", "translit": "An-Nafi'", "meaning": "Der Nutzen Bringende" },
+  { "id": 93, "arabic": "النُّورُ", "translit": "An-Nur", "meaning": "Das Licht" },
+  { "id": 94, "arabic": "الْهَادِي", "translit": "Al-Hadi", "meaning": "Der Rechtleitende" },
+  { "id": 95, "arabic": "الْبَدِيعُ", "translit": "Al-Badi'", "meaning": "Der Einzigartige Schöpfer" },
+  { "id": 96, "arabic": "الْبَاقِي", "translit": "Al-Baqi", "meaning": "Der Ewig Bleibende" },
+  { "id": 97, "arabic": "الْوَارِثُ", "translit": "Al-Warith", "meaning": "Der Erbe" },
+  { "id": 98, "arabic": "الرَّشِيدُ", "translit": "Ar-Rashid", "meaning": "Der Rechtweisende" },
+  { "id": 99, "arabic": "الصَّبُورُ", "translit": "As-Sabur", "meaning": "Der Geduldige" }
+];
+fetch('./asma-ul-husna-99-namen.json').then(r => r.ok ? r.json() : null).then(d => { if (Array.isArray(d) && d.length === 99) { NAMES_DATA = d; renderGrid(document.getElementById('searchInput').value); renderFlashcard(); } }).catch(() => {});
+
+let learnedIds = new Set(JSON.parse(localStorage.getItem('asma_learned') || '[]'));
+function saveProgress() { localStorage.setItem('asma_learned', JSON.stringify(Array.from(learnedIds))); updateProgressUI(); }
+function updateProgressUI() { const c = learnedIds.size; const p = Math.round((c / NAMES_DATA.length) * 100); document.getElementById('progressText').textContent = `${c} / 99 Namen gelernt (${p}%)`; document.getElementById('progressFill').style.width = `${p}%`; }
+document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => { document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active')); document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden')); btn.classList.add('active'); document.getElementById(`tab-${btn.dataset.tab}`).classList.remove('hidden'); }));
+const namesGrid = document.getElementById('namesGrid');
+function renderGrid(filter = '') {
+  const q = filter.toLowerCase().trim(); namesGrid.innerHTML = '';
+  NAMES_DATA.filter(n => !q || String(n.id) === q || n.translit.toLowerCase().includes(q) || n.meaning.toLowerCase().includes(q) || n.arabic.includes(q)).forEach(n => {
+    const isLearned = learnedIds.has(n.id); const tile = document.createElement('div'); tile.className = `name-tile ${isLearned ? 'learned' : ''}`;
+    tile.innerHTML = `<span class="tile-num">#${n.id}</span><button class="tile-check">${isLearned ? '✅' : '⬜'}</button><div class="tile-arabic arabic">${n.arabic}</div><div class="tile-translit">${n.translit}</div><div class="tile-meaning">${n.meaning}</div>`;
+    tile.querySelector('.tile-check').addEventListener('click', () => { if (learnedIds.has(n.id)) learnedIds.delete(n.id); else learnedIds.add(n.id); saveProgress(); renderGrid(document.getElementById('searchInput').value); });
+    namesGrid.appendChild(tile);
+  });
+}
+document.getElementById('searchInput').addEventListener('input', e => renderGrid(e.target.value));
+document.getElementById('resetProgressBtn').addEventListener('click', () => { if (confirm('Fortschritt zurücksetzen?')) { learnedIds.clear(); saveProgress(); renderGrid(); } });
+let fcDeck = [...NAMES_DATA], fcIndex = 0; const flashcardEl = document.getElementById('flashcard');
+function renderFlashcard() { const item = fcDeck[fcIndex]; flashcardEl.classList.remove('flipped'); document.getElementById('fcNum').textContent = `#${item.id}`; document.getElementById('fcArabic').textContent = item.arabic; document.getElementById('fcTranslit').textContent = item.translit; document.getElementById('fcMeaning').textContent = item.meaning; document.getElementById('fcMarkLearned').textContent = learnedIds.has(item.id) ? '✓ Gelernt' : 'Als gelernt markieren'; }
+document.getElementById('flashcardScene').addEventListener('click', () => flashcardEl.classList.toggle('flipped'));
+document.getElementById('fcPrev').addEventListener('click', () => { fcIndex = (fcIndex - 1 + fcDeck.length) % fcDeck.length; renderFlashcard(); });
+document.getElementById('fcNext').addEventListener('click', () => { fcIndex = (fcIndex + 1) % fcDeck.length; renderFlashcard(); });
+document.getElementById('fcShuffle').addEventListener('click', () => { fcDeck.sort(() => Math.random() - 0.5); fcIndex = 0; renderFlashcard(); });
+document.getElementById('fcMarkLearned').addEventListener('click', () => { const id = fcDeck[fcIndex].id; if (learnedIds.has(id)) learnedIds.delete(id); else learnedIds.add(id); saveProgress(); renderFlashcard(); renderGrid(); });
+function pickRandom(arr, count) { return [...arr].sort(() => Math.random() - 0.5).slice(0, count); }
+function loadQuiz() { const target = NAMES_DATA[Math.floor(Math.random() * NAMES_DATA.length)]; const options = [target, ...pickRandom(NAMES_DATA.filter(n => n.id !== target.id), 3)].sort(() => Math.random() - 0.5); document.getElementById('qzArabic').textContent = target.arabic; document.getElementById('qzTranslit').textContent = target.translit; document.getElementById('qzFeedback').textContent = ''; const c = document.getElementById('qzOptions'); c.innerHTML = ''; options.forEach(opt => { const b = document.createElement('button'); b.className = 'quiz-option'; b.textContent = opt.meaning; b.addEventListener('click', () => { Array.from(c.children).forEach(x => x.disabled = true); if (opt.id === target.id) { b.classList.add('correct'); document.getElementById('qzFeedback').textContent = 'Richtig!'; learnedIds.add(target.id); saveProgress(); } else { b.classList.add('wrong'); document.getElementById('qzFeedback').textContent = `Falsch. Richtig: ${target.meaning}`; } }); c.appendChild(b); }); }
+document.getElementById('qzNext').addEventListener('click', loadQuiz);
+function loadReverseQuiz() { const target = NAMES_DATA[Math.floor(Math.random() * NAMES_DATA.length)]; const options = [target, ...pickRandom(NAMES_DATA.filter(n => n.id !== target.id), 3)].sort(() => Math.random() - 0.5); document.getElementById('rvMeaning').textContent = target.meaning; document.getElementById('rvFeedback').textContent = ''; const c = document.getElementById('rvOptions'); c.innerHTML = ''; options.forEach(opt => { const b = document.createElement('button'); b.className = 'quiz-option'; b.innerHTML = `<div class="arabic" style="font-size:1.5rem;">${opt.arabic}</div><div>${opt.translit}</div>`; b.addEventListener('click', () => { Array.from(c.children).forEach(x => x.disabled = true); if (opt.id === target.id) { b.classList.add('correct'); document.getElementById('rvFeedback').textContent = 'Richtig!'; learnedIds.add(target.id); saveProgress(); } else { b.classList.add('wrong'); document.getElementById('rvFeedback').textContent = `Falsch. Richtig: ${target.translit}`; } }); c.appendChild(b); }); }
+document.getElementById('rvNext').addEventListener('click', loadReverseQuiz);
+let matchLeftSel = null, matchRightSel = null, matchFound = 0;
+function loadMatch() { matchLeftSel = null; matchRightSel = null; matchFound = 0; document.getElementById('matchFeedback').textContent = ''; const subset = pickRandom(NAMES_DATA, 5); const l = document.getElementById('matchLeft'), r = document.getElementById('matchRight'); l.innerHTML = ''; r.innerHTML = ''; subset.forEach(item => { const el = document.createElement('div'); el.className = 'match-item'; el.dataset.id = item.id; el.innerHTML = `<span class="arabic" style="font-size:1.3rem;">${item.arabic}</span><span style="font-size:0.85rem;color:var(--primary);">${item.translit}</span>`; el.addEventListener('click', () => { l.querySelectorAll('.match-item').forEach(x => x.classList.remove('selected')); el.classList.add('selected'); matchLeftSel = el; checkMatch(); }); l.appendChild(el); }); [...subset].sort(() => Math.random() - 0.5).forEach(item => { const el = document.createElement('div'); el.className = 'match-item'; el.dataset.id = item.id; el.textContent = item.meaning; el.addEventListener('click', () => { r.querySelectorAll('.match-item').forEach(x => x.classList.remove('selected')); el.classList.add('selected'); matchRightSel = el; checkMatch(); }); r.appendChild(el); }); }
+function checkMatch() { if (!matchLeftSel || !matchRightSel) return; if (matchLeftSel.dataset.id === matchRightSel.dataset.id) { matchLeftSel.classList.remove('selected'); matchRightSel.classList.remove('selected'); matchLeftSel.classList.add('matched'); matchRightSel.classList.add('matched'); matchFound++; document.getElementById('matchFeedback').textContent = matchFound === 5 ? 'Alle Paare richtig!' : 'Richtiges Paar!'; } else { document.getElementById('matchFeedback').textContent = 'Passt nicht.'; matchLeftSel.classList.remove('selected'); matchRightSel.classList.remove('selected'); } matchLeftSel = null; matchRightSel = null; }
+document.getElementById('matchNewBtn').addEventListener('click', loadMatch);
+let wrTarget = null;
+function loadWrite() { wrTarget = NAMES_DATA[Math.floor(Math.random() * NAMES_DATA.length)]; document.getElementById('wrMeaning').textContent = wrTarget.meaning; document.getElementById('wrArabic').textContent = wrTarget.arabic; document.getElementById('wrInput').value = ''; document.getElementById('wrFeedback').textContent = ''; }
+function norm(s) { return s.toLowerCase().replace(/[^a-z]/g, ''); }
+document.getElementById('wrCheckBtn').addEventListener('click', () => { const v = document.getElementById('wrInput').value; if (norm(v) === norm(wrTarget.translit)) { document.getElementById('wrFeedback').textContent = `Richtig! (${wrTarget.translit})`; learnedIds.add(wrTarget.id); saveProgress(); } else { document.getElementById('wrFeedback').textContent = `Gesucht: ${wrTarget.translit}`; } });
+document.getElementById('wrHintBtn').addEventListener('click', () => { document.getElementById('wrFeedback').textContent = `Tipp: ${wrTarget.translit.slice(0, 4)}...`; });
+document.getElementById('wrNextBtn').addEventListener('click', loadWrite);
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) { window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {})); }
+let deferredPrompt; window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredPrompt = e; });
+document.getElementById('installBtn').addEventListener('click', async () => { if (deferredPrompt) { deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt = null; } else { document.getElementById('installModal').classList.remove('hidden'); } });
+document.getElementById('closeModalBtn').addEventListener('click', () => document.getElementById('installModal').classList.add('hidden'));
+updateProgressUI(); renderGrid(); renderFlashcard(); loadQuiz(); loadReverseQuiz(); loadMatch(); loadWrite();
+</script>
+</body>
+</html>
